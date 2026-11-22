@@ -124,10 +124,6 @@
       }, 500);
 
       scrollToElement(target);
-
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "#" + hash);
-      }
     });
   });
 
