@@ -1,5 +1,10 @@
 # All Publications {#all-publications}
 
+## 2027
+
+- ***SemRAG: Semantic-Guided Sentence-Level Retrieval-Augmented Sign Language Production***; Xiao Liu, Shiwei Gan, Yafeng Yin, Peishuo Liu, Bowen Guo, Kuizhuang Liu, **Cong Wang**, Lei Xie; **AAAI**.
+- ***SafeNexus: Discovering and Steering Modality-Universal Safety Neurons in MLLMs***; Jian Yu, Fei Shen, **Cong Wang**, Jian Wang, Lu Jin, Xiaoyu Du, Jinhui Tang, Tat-Seng Chua; **AAAI**.
+
 ## 2026
 
 - ***Accelerating Diffusion Language Models via Structured Suffix Modeling***; Zifeng Cheng, Keda Li, Zhiwei Jiang, **Cong Wang**, Fei Shen, Qing Gu; **NeurIPS**.
@@ -50,6 +55,5 @@
 
 ## Preprints
 
-- ***SafeNexus: Discovering and Steering Modality-Universal Safety Neurons in MLLMs***; Jian Yu, Fei Shen, **Cong Wang**, Jian Wang, Lu Jin Du, Jinhui Tang, Tat-Seng Chua.
 - ***A Debiased Nearest Neighbors Framework for Multi-Label Text Classification***; Zifeng Cheng, Zhiwei Jiang, Yafeng Yin, Zhaoling Chen, **Cong Wang**, Shiping Ge, Qiguo Huang, Qing Gu.
 - ***V-Express: Conditional Dropout for Progressive Training of Portrait Video Generation***; **Cong Wang**, Kuan Tian, Jun Zhang, Yonghang Guan, Feng Luo, Fei Shen, Zhiwei Jiang, Qing Gu, Xiao Han, Wei Yang.
