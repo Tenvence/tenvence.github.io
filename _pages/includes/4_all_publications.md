@@ -2,8 +2,8 @@
 
 ## 2027
 
-- ***SemRAG: Semantic-Guided Sentence-Level Retrieval-Augmented Sign Language Production***; Xiao Liu, Shiwei Gan, Yafeng Yin, Peishuo Liu, Bowen Guo, Kuizhuang Liu, **Cong Wang**, Lei Xie; **AAAI**.
 - ***SafeNexus: Discovering and Steering Modality-Universal Safety Neurons in MLLMs***; Jian Yu, Fei Shen, **Cong Wang**, Jian Wang, Lu Jin, Xiaoyu Du, Jinhui Tang, Tat-Seng Chua; **AAAI**.
+- ***SemRAG: Semantic-Guided Sentence-Level Retrieval-Augmented Sign Language Production***; Xiao Liu, Shiwei Gan, Yafeng Yin, Peishuo Liu, Bowen Guo, Kuizhuang Liu, **Cong Wang**, Lei Xie; **AAAI**.
 
 ## 2026
 
