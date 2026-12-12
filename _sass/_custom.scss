@@ -588,12 +588,39 @@ a:focus-visible {
    codepoint lives here in CSS so the markdown files stay pure Markdown
    -------------------------------------------------------------------------- */
 
+#news::before { content: "\f06d"; }                     /* fire */
 #research-experience::before { content: "\f0c3"; }      /* flask */
 #honors-and-awards::before { content: "\f559"; }        /* award */
 #selected-publications::before { content: "\f005"; }    /* star */
 #all-publications::before { content: "\f02d"; }         /* book */
 #students::before { content: "\f19d"; }                 /* graduation-cap */
 #academic-services::before { content: "\f0c0"; }        /* users */
+
+#news + ul > li > code:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: baseline;
+  width: 7em;
+  height: 1.45em;
+  padding: 0;
+  border: 1px solid $accent;
+  border-radius: 999px;
+  background-color: rgba($accent, 0.09);
+  box-shadow: none;
+  color: $accent;
+  font-family: inherit;
+  font-size: 0.8em;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &::before,
+  &::after {
+    content: none;
+  }
+}
 
 /* --------------------------------------------------------------------------
    Links — colored, offset underline that darkens on hover

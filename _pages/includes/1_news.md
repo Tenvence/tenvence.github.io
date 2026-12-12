@@ -1,0 +1,27 @@
+# News {#news}
+
+- `2026.12.01` 🔥 Two papers are accepted to AAAI 2027.
+- `2026.09.29` 🔥 Two papers are accepted to NeurIPS 2026.
+- `2026.09.20` 🔥 One paper is accepted by TNNLS.
+- `2026.07.10` 🔥 Two papers are accepted by MM 2026.
+- `2026.05.01` 🔥🔥🔥 Four papers are accepted to ICML 2026, including our paper "ScaleErasure: Inference-Time Minimal Intervention for Precise Concept Erasure in Next-Scale Autoregressive Image Generation". 👏👏👏 Congratulations to Haiyu Wu!
+- `2026.04.07` 🔥 Two papers are accepted by ACL 2026.
+- `2026.03.04` 🔥 One paper is accepted by TVCG.
+- `2026.02.21` 🔥 Two papers are accepted by CVPR 2026.
+- `2025.11.08` 🔥 Two papers are accepted by AAAI 2026.
+- `2025.09.18` 🔥🔥🔥 Two papers are accepted at NeurIPS 2025, including our paper "Advanced Sign Language Video Generation with Compressed and Quantized Multi-Condition Tokenization". 👏👏👏 Congratulations to Zexuan Deng!
+- `2025.05.16` 🔥 One paper is accepted by ACL 2025.
+-  `2025.05.01` 🔥 One paper is accepted by ICML 2025.
+- `2025.03.01` 🔥 One paper is accepted by TOMM.
+- `2025.01.23` 🔥🔥🔥 Our paper "Ensembling Diffusion Models via Adaptive Feature Aggregation" is accepted by ICLR 2025.
+-  `2024.12.10` 🔥 Two papers are accepted by AAAI 2025.
+- `2024.09.26` 🔥 One paper is accepted by NeurIPS 2024.
+- `2024.06.04` 🔥🔥🔥 We release the technique report, code, and model for V-Express.
+- `2024.01.16` 🔥 One paper is accepted by ICLR 2024.
+- `2023.07.26` 🔥 One paper is accepted by MM 2023.
+- `2023.05.04` 🔥🔥🔥 Our paper "Aggregating Multiple Heuristic Signals as Supervision for Unsupervised Automated Essay Scoring" is accepted by ACL 2023.
+- `2023.04.15` 🔥 One paper is accepted to SIGIR 2023.
+- `2023.02.01` 🔥 One paper is accepted by WWW 2023.
+- `2022.12.15` 🔥🔥🔥 Our paper "Controlling Class Layout for Deep Ordinal Classification via Constrained Proxies Learning" is accepted by AAAI 2023.
+- `2022.09.01` 🔥 One paper is accepted by TOIS.
+- `2022.01.06` 🔥 One paper is accepted by TASLP.

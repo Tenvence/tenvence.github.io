@@ -75,6 +75,7 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - .github
+  - AGENTS.md
   - CHANGELOG
   - Capfile
   - Gemfile

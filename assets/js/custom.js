@@ -307,17 +307,17 @@
   measureTitles();
   window.addEventListener("resize", measureTitles);
 
-  /* --- publications: collapse each section to its most recent entries ------ */
+  /* --- collapse long sections to their most recent entries ---------------- */
 
   var MORE_LABEL = "Show More Publications";
   var LESS_LABEL = "Show Less Publication";
 
   /* A section is the flat run of siblings after its h1, up to the next h1.
-     Items are either list entries inside uls (all publications, grouped by
-     year headings) or paper cards directly under the heading (selected
-     publications). Everything past visibleCount is hidden behind a pill. */
-  function collapseSection(headingId, visibleCount, itemSelector, withGroups, labels) {
-    labels = labels || { more: MORE_LABEL, less: LESS_LABEL };
+     Items are list entries (news and all publications) or paper cards
+     (selected publications). All publications are grouped by year headings.
+     The collapsed view shows up to visibleCount eligible items. */
+  function collapseSection(headingId, visibleCount, itemSelector, withGroups, options) {
+    options = options || {};
     var heading = document.getElementById(headingId);
     if (!heading) return;
 
@@ -331,7 +331,6 @@
       if (withGroups && el.tagName === "H2") {
         groupHeading = el;
       } else if (withGroups && el.tagName === "UL") {
-        /* the year's entries live inside its list */
         var group = { heading: groupHeading, list: el, items: [] };
         groups.push(group);
         for (var i = 0; i < el.children.length; i++) {
@@ -347,7 +346,12 @@
       el = el.nextElementSibling;
     }
 
-    if (items.length <= visibleCount) return;
+    var eligibleItems = options.selectItems ? options.selectItems(items) : items;
+    var visibleItems = eligibleItems.slice(0, visibleCount);
+    var hiddenItems = items.filter(function (item) {
+      return visibleItems.indexOf(item) === -1;
+    });
+    if (!hiddenItems.length) return;
 
     var toggle = document.createElement("button");
     toggle.type = "button";
@@ -358,10 +362,10 @@
     toggle.appendChild(toggleLabel);
 
     var setCollapsed = function (collapsed) {
-      for (var i = visibleCount; i < items.length; i++) {
-        items[i].classList.toggle("pub-hidden", collapsed);
-      }
-      /* a year group with no visible entries hides its heading too */
+      hiddenItems.forEach(function (item) {
+        item.classList.toggle("pub-hidden", collapsed);
+      });
+      /* Hide any empty list and its year heading, if present. */
       groups.forEach(function (group) {
         var anyVisible = group.items.some(function (item) {
           return !item.classList.contains("pub-hidden");
@@ -372,7 +376,7 @@
         }
       });
       toggle.setAttribute("aria-expanded", String(!collapsed));
-      toggleLabel.textContent = collapsed ? labels.more : labels.less;
+      toggleLabel.textContent = collapsed ? (options.more || MORE_LABEL) : (options.less || LESS_LABEL);
     };
 
     toggle.addEventListener("click", function () {
@@ -382,6 +386,20 @@
     lastElement.parentNode.insertBefore(toggle, lastElement.nextSibling);
     setCollapsed(true);
   }
+
+  collapseSection("news", 5, "li", true, {
+    more: "Show All News",
+    less: "Show Selected News",
+    selectItems: function (items) {
+      return items.filter(function (item) {
+        return /^\s*\d{4}[.-]\d{2}[.-]\d{2}\s*[:—–-]?\s*🔥🔥🔥(?!🔥)/.test(item.textContent);
+      }).sort(function (first, second) {
+        var firstDate = first.textContent.trim().slice(0, 10).replace(/\./g, "-");
+        var secondDate = second.textContent.trim().slice(0, 10).replace(/\./g, "-");
+        return secondDate.localeCompare(firstDate);
+      });
+    }
+  });
 
   /* the five most recent papers sit in the cards; the full list shows ten */
   collapseSection("selected-publications", 5, ".paper-box", false, {
