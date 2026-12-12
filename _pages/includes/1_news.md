@@ -1,7 +1,7 @@
 # News {#news}
 
-- `2026.12.01` 🔥 Two papers are accepted to AAAI 2027.
-- `2026.09.29` 🔥 Two papers are accepted to NeurIPS 2026.
+- `2026.12.01` 🔥 Two papers are accepted by AAAI 2027.
+- `2026.09.29` 🔥 Two papers are accepted by NeurIPS 2026.
 - `2026.09.20` 🔥 One paper is accepted by TNNLS.
 - `2026.07.10` 🔥 Two papers are accepted by MM 2026.
 - `2026.05.01` 🔥🔥🔥 Four papers are accepted to ICML 2026, including our paper "ScaleErasure: Inference-Time Minimal Intervention for Precise Concept Erasure in Next-Scale Autoregressive Image Generation". 👏👏👏 Congratulations to Haiyu Wu!
