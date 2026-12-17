@@ -309,15 +309,11 @@
 
   /* --- collapse long sections to their most recent entries ---------------- */
 
-  var MORE_LABEL = "Show More Publications";
-  var LESS_LABEL = "Show Less Publication";
-
   /* A section is the flat run of siblings after its h1, up to the next h1.
-     Items are list entries (news and all publications) or paper cards
+     Items are list entries (news, honors, and all publications) or paper cards
      (selected publications). All publications are grouped by year headings.
      The collapsed view shows up to visibleCount eligible items. */
-  function collapseSection(headingId, visibleCount, itemSelector, withGroups, options) {
-    options = options || {};
+  function collapseSection(headingId, visibleCount, itemSelector, withGroups, selectItems) {
     var heading = document.getElementById(headingId);
     if (!heading) return;
 
@@ -346,13 +342,14 @@
       el = el.nextElementSibling;
     }
 
-    var eligibleItems = options.selectItems ? options.selectItems(items) : items;
+    var eligibleItems = selectItems ? selectItems(items) : items;
     var visibleItems = eligibleItems.slice(0, visibleCount);
     var hiddenItems = items.filter(function (item) {
       return visibleItems.indexOf(item) === -1;
     });
     if (!hiddenItems.length) return;
 
+    var sectionName = heading.textContent.trim().replace(/^(?:All|Selected)\s+/, "");
     var toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "pubs-toggle";
@@ -376,7 +373,7 @@
         }
       });
       toggle.setAttribute("aria-expanded", String(!collapsed));
-      toggleLabel.textContent = collapsed ? (options.more || MORE_LABEL) : (options.less || LESS_LABEL);
+      toggleLabel.textContent = (collapsed ? "Show All " : "Show Selected ") + sectionName;
     };
 
     toggle.addEventListener("click", function () {
@@ -387,25 +384,20 @@
     setCollapsed(true);
   }
 
-  collapseSection("news", 5, "li", true, {
-    more: "Show All News",
-    less: "Show Selected News",
-    selectItems: function (items) {
-      return items.filter(function (item) {
-        return /^\s*\d{4}[.-]\d{2}[.-]\d{2}\s*[:—–-]?\s*🔥🔥🔥(?!🔥)/.test(item.textContent);
-      }).sort(function (first, second) {
-        var firstDate = first.textContent.trim().slice(0, 10).replace(/\./g, "-");
-        var secondDate = second.textContent.trim().slice(0, 10).replace(/\./g, "-");
-        return secondDate.localeCompare(firstDate);
-      });
-    }
+  collapseSection("news", 5, "li", true, function (items) {
+    return items.filter(function (item) {
+      return /^\s*\d{4}[.-]\d{2}[.-]\d{2}\s*[:—–-]?\s*🔥🔥🔥(?!🔥)/.test(item.textContent);
+    }).sort(function (first, second) {
+      var firstDate = first.textContent.trim().slice(0, 10).replace(/\./g, "-");
+      var secondDate = second.textContent.trim().slice(0, 10).replace(/\./g, "-");
+      return secondDate.localeCompare(firstDate);
+    });
   });
 
+  collapseSection("honors-and-awards", 5, "li", true);
+
   /* the five most recent papers sit in the cards; the full list shows ten */
-  collapseSection("selected-publications", 5, ".paper-box", false, {
-    more: "Show More Selected Publication",
-    less: "Show Less Selected Publication"
-  });
+  collapseSection("selected-publications", 5, ".paper-box", false);
   collapseSection("all-publications", 10, "li", true);
 
   /* --- reveal on scroll ---------------------------------------------------- */
