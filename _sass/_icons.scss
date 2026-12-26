@@ -26,3 +26,16 @@
 .ai-google-scholar::before { content: "\e828"; }
 .ai-orcid-square::before { content: "\e841"; }
 .fa-github::before { content: "\f09b"; }
+
+/* Simple Icons (CC0) and https://aclanthology.org/images/acl-logo.svg */
+.profile-logo {
+  height: 1em;
+  background: currentColor;
+  @each $name in semantic-scholar, acl-anthology {
+    &.#{$name} {
+      $logo: url("../icons/#{$name}.svg") center / 1em auto no-repeat;
+      -webkit-mask: $logo;
+      mask: $logo;
+    }
+  }
+}

@@ -2,7 +2,7 @@
 # primary destinations and put the remaining links in the More menu.
 main:
   - id: about-me
-    title: Profile
+    title: About me
     icon: person
     file: 0_introduction.md
     primary: true
@@ -14,25 +14,23 @@ main:
     primary: true
   - id: research-experience
     title: Research Experience
-    label: Research
+    compact: Research
     icon: work
     file: 2_experience.md
     primary: true
   - id: honors-and-awards
     title: Honors, Awards, and Funding
-    label: Honors
     icon: emoji_events
     file: 3_honors_and_awards.md
     preview: 5
   - id: selected-publications
     title: Selected Publications
-    label: Featured
     icon: star
     file: 4_selected_publications.md
     preview: 5
   - id: all-publications
     title: All Publications
-    label: Papers
+    compact: All Pubs.
     icon: menu_book
     file: 5_all_publications.md
     preview: 10
@@ -43,6 +41,5 @@ main:
     file: 6_students.md
   - id: academic-services
     title: Academic Services
-    label: Services
     icon: handshake
     file: 7_academic_services.md

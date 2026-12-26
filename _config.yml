@@ -22,6 +22,12 @@ author:
     - label: Google Scholar
       url: https://scholar.google.com/citations?user=h7EIOCUAAAAJ
       icon: ai ai-google-scholar
+    - label: Semantic Scholar
+      url: https://www.semanticscholar.org/author/Cong-Wang/115877520
+      icon: profile-logo semantic-scholar
+    - label: ACL Anthology
+      url: https://aclanthology.org/people/c/cong-wang/
+      icon: profile-logo acl-anthology
     - label: ORCID
       url: https://orcid.org/0000-0003-0916-7803
       icon: ai ai-orcid-square

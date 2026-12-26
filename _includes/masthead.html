@@ -1,8 +1,12 @@
 <nav class="section-nav" aria-label="Page sections">
+  <span class="section-nav__indicator" aria-hidden="true" hidden></span>
   {% for item in site.data.navigation.main %}
-    <a class="section-nav__item{% unless item.primary %} section-nav__extra{% endunless %}" href="#{{ item.id }}" target="_self" title="{{ item.title }}" aria-label="{{ item.title }}">
+    <a class="section-nav__item{% unless item.primary %} section-nav__extra{% endunless %}" href="#{{ item.id }}" target="_self" aria-label="{{ item.title }}">
       <span class="md-symbol" aria-hidden="true">{{ item.icon }}</span>
-      <span>{{ item.label | default: item.title }}</span>
+      <span class="section-nav__label">{{ item.title }}</span>
+      {% if item.compact %}
+        <span class="section-nav__compact">{{ item.compact }}</span>
+      {% endif %}
     </a>
   {% endfor %}
   <details class="section-nav__more">

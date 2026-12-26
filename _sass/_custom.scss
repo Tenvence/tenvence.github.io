@@ -177,6 +177,8 @@ sup {
 
 /* Profile and contact actions */
 .profile {
+  position: relative;
+  border-radius: inherit;
   display: grid;
   justify-items: center;
   text-align: center;
@@ -195,11 +197,20 @@ sup {
 
 .profile__identity {
   h2 {
-    margin: 0 0 8px;
+    margin: 0;
     font: var(--md-sys-typescale-headline-small);
     font-weight: 600;
     letter-spacing: -0.025em;
     word-break: keep-all;
+    &::after {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 3px;
+      margin: 10px auto;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--primary);
+    }
   }
   p {
     margin: 0;
@@ -229,9 +240,9 @@ sup {
     @include state-layer;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     min-height: 48px;
-    padding: 0 12px;
+    padding: 0 8px;
     border-radius: var(--md-sys-shape-corner-medium);
     text-decoration: none;
     font: var(--md-sys-typescale-label-large);
@@ -264,9 +275,25 @@ sup {
   z-index: 20;
 }
 
+.section-nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background: var(--md-sys-color-primary-container);
+  pointer-events: none;
+}
+
+.section-nav__indicator, .section-nav__item .md-symbol {
+  width: 56px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
 .section-nav__item {
   display: flex;
-  flex: 1 0 52px;
+  flex: 1 1 60px;
+  min-height: 48px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -282,10 +309,7 @@ sup {
 
   .md-symbol {
     @include state-layer;
-    width: 56px;
-    height: 32px;
-    border-radius: var(--md-sys-shape-corner-full);
-    transition: background-color 200ms var(--md-sys-motion-easing-standard),
+    transition: color 200ms var(--md-sys-motion-easing-standard),
                 font-variation-settings 200ms var(--md-sys-motion-easing-standard);
   }
 
@@ -297,18 +321,48 @@ sup {
   }
   &:active .md-symbol::before { opacity: 0.14; }
 
-  &[aria-current], &.is-current, details[open] & {
+  &.is-current, details[open] & {
     color: var(--ink);
     font-weight: 700;
     .md-symbol {
-      background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
       font-variation-settings: "FILL" 1;
     }
   }
 }
 
-.section-nav__more { display: none; }
+.section-nav__compact, .section-nav__more { display: none; }
+
+@media (min-width: 48em) {
+  /* Flex centers the fixed label on its icon, outside the scrollable rail. */
+  .section-nav__label {
+    position: fixed;
+    align-self: flex-start;
+    width: max-content;
+    max-width: calc(100vw - 144px);
+    padding: 6px 12px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--ink);
+    color: var(--panel);
+    font: var(--md-sys-typescale-label-large);
+    box-shadow: 0 2px 6px rgba(7, 62, 77, 0.14);
+    transform: translate(calc(-100% - 16px), var(--rail-offset, 0px));
+    visibility: hidden;
+    opacity: 0;
+
+    /* Bridge the space between the label and its link while hovered. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 -16px 0 100%;
+    }
+  }
+
+  .section-nav__item:is(:hover, :focus-visible):not(.is-dismissed) .section-nav__label {
+    visibility: visible;
+    opacity: 1;
+  }
+}
 
 .section-nav__menu {
   position: absolute;
@@ -341,8 +395,10 @@ sup {
   }
 }
 
-/* Only the icon and title share a row. */
+/* The first row pairs the section icon with its heading. */
 .section-card {
+  --title-icon-size: 28px;
+  --title-gap: 12px;
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -356,26 +412,56 @@ sup {
     margin: 0;
   }
 
+  /* A dedicated grid row follows even a wrapped heading. */
+  &::before, &::after {
+    content: "";
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+  &::before {
+    height: 1px;
+    margin-inline-start: calc(var(--title-icon-size) + var(--title-gap));
+    background: var(--line);
+  }
+  &::after {
+    width: var(--title-icon-size);
+    height: 3px;
+    background: var(--primary);
+  }
+
   .section-icon {
     grid-area: 1 / 1;
     align-self: center;
     color: var(--primary);
-    font-size: 28px;
-    margin-right: 12px;
+    font-size: var(--title-icon-size);
+    margin-right: var(--title-gap);
   }
 
   h1 {
     grid-area: 1 / 2;
     align-self: center;
+    text-wrap: balance;
     font: var(--md-sys-typescale-headline-small);
     letter-spacing: -0.35px;
     scroll-margin-top: var(--card-padding);
   }
 
-  h2 {
+  h2 { font: var(--md-sys-typescale-title-large); }
+  ul + h2 { margin-top: 4px; }
+
+  h2, #students ~ ul > li > strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--primary);
-    font: var(--md-sys-typescale-title-large);
-    margin-top: 4px;
+    &::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-primary-container);
+    }
   }
 
   a {
@@ -383,7 +469,6 @@ sup {
     text-underline-offset: 3px;
     text-decoration-color: var(--md-sys-color-outline);
     &:hover { text-decoration-thickness: 2px; }
-    &:hover img { box-shadow: 0 0 10px rgba(0, 0, 0, 0.25); }
   }
 
   ul { padding-inline-start: 1.25rem; }
@@ -403,9 +488,26 @@ sup {
   strong em { font-weight: inherit; }
 }
 
+.card-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  overflow: hidden;
+  border-top-right-radius: inherit;
+  pointer-events: none;
+  svg { display: block; width: 100%; }
+}
+
+/* The About me heading sets the space available for the motif. */
+.profile-shapes {
+  grid-column: 2 / -1;
+  right: calc(-1 * var(--card-padding));
+  width: 288px;
+  max-width: calc(100% + var(--card-padding) - 12px);
+}
+
 .section-card[aria-labelledby="about-me"] {
-  background: var(--panel) url("../../images/profile-shapes.svg") no-repeat right top;
-  background-size: auto 72px;
   @media screen {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 24%, transparent);
   }
@@ -413,7 +515,7 @@ sup {
   row-gap: 12px;
 
   h1 {
-    grid-column: 1 / -1;
+    grid-column: 1;
     font: var(--md-sys-typescale-headline-large);
     letter-spacing: -0.7px;
     margin-bottom: 4px;
@@ -496,9 +598,15 @@ sup {
   li {
     position: relative;
     margin: 0;
-    padding: 12px 0 12px 108px;
-    border-top: 1px solid var(--line);
+    padding: 0 0 12px 108px;
     &:last-child { padding-bottom: 0; }
+  }
+  /* Collapsing News can hide any number of leading and intermediate rows. */
+  @media screen {
+    li:not(.pub-hidden) ~ li {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
   }
 
   code {
@@ -579,7 +687,7 @@ sup {
   grid-template-columns: 36% minmax(0, 1fr);
   gap: 24px;
   align-items: center;
-  padding: 8px 0;
+  padding-bottom: 8px;
 
   & + & {
     border-top: 1px solid var(--line);
@@ -607,6 +715,17 @@ sup {
     color: var(--ink);
   }
   p:first-of-type > strong ~ strong { color: var(--primary); }
+
+  /* Keep the focus ring around the badge and follow its transparent corners. */
+  a:has(> img:only-child) {
+    display: inline-flex;
+    max-width: 100%;
+    vertical-align: middle;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  a:is(:hover, :focus-visible) > img {
+    filter: drop-shadow(0 2px 4px rgba(7, 62, 77, 0.2));
+  }
 }
 
 .badge {
@@ -639,7 +758,6 @@ sup {
   > li {
     margin: 0 0 20px;
     &:last-child { margin-bottom: 0; }
-    > strong { color: var(--primary); }
   }
 }
 
@@ -660,8 +778,17 @@ sup {
   background: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
-  transform: scaleX(0);
   pointer-events: none;
+}
+
+/* Leave room for all seven links on short desktop windows. */
+@media (min-width: 62.01em) and (max-height: 47em) {
+  .profile { padding-block: 20px 12px; gap: 12px; }
+  .profile__photo { width: clamp(84px, calc(50vh - 216px), 152px); }
+  .profile__links {
+    padding-top: 8px;
+    a { min-height: clamp(40px, 6.5vh, 48px); }
+  }
 }
 
 /* The profile shifts above the content before the side rail turns into a bar. */
@@ -674,7 +801,7 @@ sup {
   #main { grid-template-columns: 224px minmax(0, 1fr) 88px; }
   .profile { padding-inline: 16px; }
   .profile__identity h2 { font: var(--md-sys-typescale-title-large); }
-  .section-card[aria-labelledby="about-me"] { background-size: auto 60px; }
+  .profile-shapes { width: 240px; }
 }
 
 @media (max-width: 62em) {
@@ -694,19 +821,20 @@ sup {
   .profile__photo { width: 88px; max-width: none; }
   .profile__identity {
     justify-self: stretch;
-    h2 { margin-bottom: 4px; }
+    h2::after { margin: 7px 0; }
     p { text-wrap: wrap; }
     .profile__location { justify-content: flex-start; margin-top: 4px; }
   }
   .profile__links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-auto-flow: column;
     grid-column: 1 / -1;
-    justify-content: space-around;
     padding-top: 4px;
     a {
-      gap: 8px;
-      padding-inline: 8px;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 4px;
+      text-align: center;
     }
     a::after { content: none; }
   }
@@ -715,7 +843,6 @@ sup {
     grid-row: 1 / 3;
     height: auto;
   }
-  .section-nav__item { flex-basis: 60px; }
 }
 
 @media (max-width: 47.99em) {
@@ -744,7 +871,8 @@ sup {
     box-shadow: 0 -1px 0 var(--line);
   }
   .section-nav__item, .section-nav__more { flex: 1 1 0; }
-  .section-nav__extra { display: none; }
+  .section-nav__extra, .section-nav__label:not(:last-child) { display: none; }
+  .section-nav__compact { display: block; }
   .section-nav__more {
     display: block;
     summary {
@@ -754,8 +882,8 @@ sup {
     }
   }
   .section-card h1 { font: var(--md-sys-typescale-title-large); }
+  .profile-shapes { width: 192px; }
   .section-card[aria-labelledby="about-me"] {
-    background-size: auto 48px;
     h1 { font-size: 1.75rem; line-height: 2.25rem; }
   }
   .paper-box {
@@ -778,7 +906,6 @@ sup {
   .profile__links {
     padding: 0;
     border: 0;
-    li { flex: auto; }
     a {
       justify-content: center;
       padding: 0;
@@ -795,11 +922,13 @@ sup {
     i { font-size: 24px; }
   }
   .section-card {
+    --title-icon-size: 24px;
+    --title-gap: 8px;
     row-gap: 12px;
-    .section-icon { font-size: 24px; margin-right: 8px; }
   }
+  .profile .card-art { width: clamp(30px, calc(100% - 276px), 44px); }
+  .profile-shapes { width: clamp(116px, calc(41vw - 10px), 192px); }
   .section-card[aria-labelledby="about-me"] {
-    background-size: 41% auto;
     h1 { font: var(--md-sys-typescale-headline-small); }
   }
   #news ~ ul li { padding-left: 0; }
@@ -817,7 +946,6 @@ sup {
 @media (max-width: 24em) {
   :root { --card-padding: 16px; }
   .profile__identity h2 { font-size: 1.25rem; }
-  .section-card .section-icon { display: none; }
   .section-nav__item { font-size: 0.6875rem; }
 }
 
@@ -832,8 +960,14 @@ sup {
   }
   #main, .page__content, .section-card { display: block; padding: 0; }
   .section-card { margin-top: 24px; }
+  .section-card h1 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    break-after: avoid;
+  }
+  #news ~ ul li + li { border-top: 1px solid var(--line); padding-top: 12px; }
   .profile-panel { position: static; max-height: none; }
-  .section-nav, .section-icon, .pubs-more, .scroll-progress { display: none; }
+  .section-nav, .section-icon, .card-art, .pubs-more, .scroll-progress { display: none; }
   p, ul { orphans: 3; widows: 3; }
   .paper-box, .experience-list > li { break-inside: avoid; }
 }

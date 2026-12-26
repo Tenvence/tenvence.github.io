@@ -1,6 +1,13 @@
 {% assign author = site.author %}
 <aside class="profile-panel" aria-label="Personal information">
   <div class="profile" itemscope itemtype="http://schema.org/Person">
+    <span class="card-art" aria-hidden="true">
+      <svg viewBox="0 0 72 72" fill="none" focusable="false">
+        <path d="M14 0h58v58C40 58 14 32 14 0Z" fill="#A1E4E7"/>
+        <path d="M34 0h38v38C51 38 34 21 34 0Z" fill="#10748C"/>
+        <path class="orbit" d="M7 46q21 0 21-21 0 21 21 21-21 0-21 21 0-21-21-21Z" fill="#F9B99A"/>
+      </svg>
+    </span>
     <img class="profile__photo" src="{{ author.avatar | relative_url }}" width="400" height="400" alt="{{ author.name | escape }}" itemprop="image">
     <div class="profile__identity">
       <h2 itemprop="name">{{ author.name }}</h2>

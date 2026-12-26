@@ -1,9 +1,13 @@
 {% assign section_file = 'includes/' | append: include.item.file %}
 {% capture section_body %}{% include_relative {{ section_file }} %}{% endcapture %}
 <section class="section-card" aria-labelledby="{{ include.item.id }}">
-  {% unless include.item.id == 'about-me' %}
+  {% if include.item.id == 'about-me' %}
+    <span class="card-art profile-shapes" aria-hidden="true">
+      {% include profile-shapes.svg %}
+    </span>
+  {% else %}
     <span class="md-symbol section-icon" aria-hidden="true">{{ include.item.icon }}</span>
-  {% endunless %}
+  {% endif %}
   {{ section_body | markdownify }}
   {% if include.item.preview %}
     <div class="pubs-more" data-preview="{{ include.item.preview }}" hidden>

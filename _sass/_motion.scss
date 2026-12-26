@@ -1,0 +1,184 @@
+/* The resting state stays readable with scripts or motion disabled. */
+@keyframes settle {
+  from { opacity: 0.3; transform: scale(0.975); }
+}
+
+@keyframes arrive {
+  from { opacity: 0.2; transform: translateY(var(--rise, 16px)); }
+}
+
+@keyframes unfurl {
+  from { opacity: 0; transform: scale(0.25) rotate(-45deg); }
+}
+
+/* Individual transforms keep the slow loops independent of the entrance. */
+@keyframes turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes pulse { from { scale: 0.9; } to { scale: 1; } }
+
+/* Small gestures for the seven section headings. */
+@keyframes news-tilt {
+  24% { transform: translateY(-1px) rotate(-7deg); }
+  48% { transform: rotate(4deg); }
+  72% { transform: rotate(0); }
+}
+@keyframes case-swing {
+  25% { transform: rotate(9deg); }
+  75% { transform: rotate(-9deg); }
+}
+@keyframes trophy-lift {
+  26% { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+  42% { transform: translateY(-3px) rotate(6deg) scale(1.06); }
+  68% { transform: none; }
+}
+@keyframes star-twinkle {
+  35% { transform: scale(1.12) rotate(14deg); font-variation-settings: "FILL" 1; }
+  70% { transform: scale(0.96) rotate(-7deg); font-variation-settings: "FILL" 0; }
+}
+@keyframes book-turn {
+  25% { transform: perspective(90px) rotateY(-26deg); }
+  75% { transform: perspective(90px) rotateY(26deg); }
+}
+@keyframes group-rise {
+  45% { transform: translateY(-2px) scale(1.08); }
+}
+@keyframes handshake {
+  14%, 42% { transform: translateY(-2px) rotate(-5deg); }
+  28%, 56% { transform: translateY(1px) rotate(4deg); }
+  72% { transform: none; }
+}
+
+@keyframes open-menu {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+}
+
+@keyframes ink-spread {
+  from { opacity: 0.2; clip-path: circle(0 at var(--ink-origin)); }
+  to { opacity: 0; clip-path: circle(130% at var(--ink-origin)); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #main {
+    --ease-out: var(--md-sys-motion-easing-standard);
+    --spring: cubic-bezier(0.2, 0.85, 0.28, 1.15);
+  }
+
+  /* Keep the top edge stationary when the browser restores scroll on reload. */
+  .profile-panel, .section-nav, .section-card:where(:first-child) {
+    transform-origin: top center;
+    animation: settle 460ms var(--ease-out);
+  }
+  /* Anchor the scale to the visible end of even the longest paper list. */
+  [data-scroll-edge] {
+    --travel: 28px;
+    transform-origin: top center;
+    opacity: calc(1 - var(--card-fade));
+    transform: translateY(calc(var(--travel) * var(--card-fade)))
+               scale(calc(1 - 0.04 * var(--card-fade)));
+    transition: opacity 110ms linear, transform 160ms var(--ease-out);
+  }
+  [data-scroll-edge="top"] {
+    --travel: -28px;
+    transform-origin: bottom center;
+  }
+  .is-arriving {
+    animation: arrive 440ms var(--ease-out) var(--delay, 0ms) backwards;
+  }
+  .profile__links li, .section-nav__menu a {
+    --rise: 8px;
+    animation: arrive 320ms var(--ease-out) backwards;
+  }
+  @for $i from 1 through 7 {
+    .profile__links li:nth-child(#{$i}) { animation-delay: 70ms + 40ms * $i; }
+  }
+  @for $i from 1 through 4 {
+    .section-nav__menu a:nth-child(#{$i}) { animation-delay: 30ms * $i; }
+  }
+
+  .card-art {
+    .spin { --loop: turn 48s linear infinite; }
+    .orbit { --loop: turn 64s linear infinite reverse; }
+    .sway { --loop: sway 5.8s ease-in-out infinite alternate; }
+    .pulse { --loop: pulse 4.6s ease-in-out infinite alternate; }
+    :where(.spin, .orbit, .sway, .pulse) {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: var(--loop);
+    }
+  }
+  .profile-shapes {
+    :is(.leaves, .flower, .arcs, .spark) {
+      animation: unfurl 620ms var(--spring) var(--start) backwards, var(--loop);
+      transition: transform 1.6s ease-in-out;
+    }
+    .leaves { transform-origin: 28% center; --start: 70ms; }
+    .flower { --start: 150ms; }
+    .arcs { transform-origin: top left; --start: 220ms; }
+    .spark { --start: 300ms; }
+  }
+
+  [aria-labelledby="news"] { --icon-motion: news-tilt 4.8s; }
+  [aria-labelledby="research-experience"] .section-icon {
+    --icon-motion: case-swing 4.2s;
+    transform-origin: 50% 18%;
+  }
+  [aria-labelledby="honors-and-awards"] { --icon-motion: trophy-lift 5s; }
+  [aria-labelledby="selected-publications"] { --icon-motion: star-twinkle 4.4s; }
+  [aria-labelledby="all-publications"] { --icon-motion: book-turn 5.2s; }
+  [aria-labelledby="students"] { --icon-motion: group-rise 3.8s; }
+  [aria-labelledby="academic-services"] { --icon-motion: handshake 4.6s; }
+  .section-icon {
+    animation: unfurl 420ms var(--spring) backwards,
+               var(--icon-motion) ease-in-out 420ms infinite;
+  }
+  .section-icon.is-paused, .card-art.is-paused svg * { animation-play-state: paused; }
+
+  .section-nav__indicator.is-moving { transition: transform 320ms var(--ease-out); }
+  @media (min-width: 48em) {
+    .section-nav__label { transition: opacity 150ms var(--ease-out) 100ms; }
+  }
+  .section-nav__more[open] .section-nav__menu {
+    transform-origin: bottom right;
+    animation: open-menu 260ms var(--spring);
+  }
+  .is-rippling::before { animation: ink-spread 430ms var(--ease-out); }
+  .pubs-more button {
+    transition: transform 180ms var(--ease-out);
+    &:active { transform: scale(0.94); }
+  }
+
+  .profile__links a i, .profile__links a::after, .experience-list img, .badge {
+    transition: transform 300ms var(--spring);
+  }
+  .profile__photo, .paper-box-image img {
+    transition: transform 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+  }
+  #news ~ ul code {
+    transition: transform 240ms var(--spring), background-color 240ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .section-card:hover .flower { transform: rotate(6deg); }
+    .section-card:hover .spark { transform: rotate(-5deg); }
+    .profile__photo:hover {
+      transform: scale(1.035);
+      box-shadow: 0 0 0 5px var(--md-sys-color-primary-container);
+    }
+    .profile__links a:hover, .profile__links a:focus-visible {
+      i { transform: scale(1.1); }
+      &::after { transform: translate(2px, -2px); }
+    }
+    #news ~ ul li:hover code {
+      transform: translateX(3px);
+      background: var(--md-sys-color-primary-container);
+    }
+    .experience-list li:hover img { transform: rotate(-5deg) scale(1.08); }
+    .paper-box:hover, .paper-box:focus-within {
+      .paper-box-image img {
+        transform: translateY(-3px) scale(1.015);
+        box-shadow: 0 5px 14px rgba(7, 62, 77, 0.14);
+      }
+      .badge { transform: translateY(-2px); }
+    }
+  }
+}
