@@ -1,6 +1,7 @@
 ---
 badge: arXiv
 image: images/paper-images/v-express.png
+image_size: [1024, 796]
 order: 4
 ---
 

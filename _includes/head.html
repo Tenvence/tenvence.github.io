@@ -1,18 +1,26 @@
 <meta charset="utf-8">
-
-{% include seo.html %}
-
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site.title | escape }} - Homepage</title>
+{% assign canonical = page.url | absolute_url %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:locale" content="en">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ site.title | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+{% assign description = page.excerpt | default: site.description | default: site.author.bio | strip_html | escape %}
+<meta name="description" content="{{ description }}">
+<meta property="og:description" content="{{ description }}">
+{% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+{% if site.baidu_site_verification %}<meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}">{% endif %}
 
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
+<link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="#ffffff">
 
-<link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/material-symbols-rounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v={{ site.time | date: '%s' }}">
-
-<meta http-equiv="cleartype" content="on">
+<link rel="preload" href="{{ '/assets/fonts/roboto-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/material-symbols-rounded.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <base target="_blank">

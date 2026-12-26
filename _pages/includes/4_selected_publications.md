@@ -1,10 +1,8 @@
 # Selected Publications {#selected-publications}
 
 {% comment %}
-  每篇论文 = _papers/ 目录下的一个 Markdown 文件。
-  front matter 里写 badge / image / order（决定排序），正文直接写 Markdown；
-  通讯作者在姓名后写 ✉ 即可，模板会统一渲染成上标。
-  新增论文：复制一个 _papers/*.md，改内容并设置 order 即可。
+  每篇论文对应一个 _papers/*.md 文件，按 order 排序。
+  image_size 可填图片的 [宽, 高]，用于加载前占位。通讯作者姓名后加 ✉。
 {% endcomment %}
 
 {% assign selected_papers = site.papers | sort: "order" %}

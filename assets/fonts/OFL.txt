@@ -1,4 +1,6 @@
 Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+Profile Academic is a subset of Academicons 1.8.0 by James Walsh (https://github.com/jpswalsh/academicons).
+Profile GitHub is a subset of Font Awesome 5 Brands 5.5.0 by Font Awesome (https://fontawesome.com/).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

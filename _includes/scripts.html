@@ -1,14 +1,40 @@
-<template id="section-actions">
-  <div class="pubs-more">
-    <button type="button">
-      <span></span>
-      <span class="md-symbol" aria-hidden="true">expand_more</span>
-    </button>
-  </div>
-</template>
+<script src="{{ '/assets/js/custom.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
-<script src="assets/js/custom.js?v={{ site.time | date: '%s' }}"></script>
-<script src="assets/js/main.min.js"></script>
+{% if site.google_analytics_id and page.analytics != false %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", {{ site.google_analytics_id | jsonify }});
+  </script>
+{% endif %}
 
-{% include analytics.html %}
-{% include fetch_google_scholar_stats.html %}
+{% if page.mathjax or content contains 'math/tex' or content contains '$' or content contains '\(' or content contains '\[' %}
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      TeX: { equationNumbers: { autoNumber: "all" } },
+      tex2jax: { inlineMath: [["$", "$"], ["\\(", "\\)"]], processEscapes: true }
+    });
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML"></script>
+{% endif %}
+
+{% if content contains 'show_paper_citations' %}
+  {% if site.google_scholar_stats_use_cdn %}
+    {% assign stats = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/gs_data.json' %}
+  {% else %}
+    {% assign stats = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/gs_data.json' %}
+  {% endif %}
+  <script>
+    fetch({{ stats | jsonify }})
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        document.querySelectorAll(".show_paper_citations").forEach(element => {
+          const paper = data?.publications?.[element.getAttribute("data")];
+          if (paper) element.textContent = "| Google Scholar Citations: " + paper.num_citations;
+        });
+      })
+      .catch(() => console.warn("Citation counts are unavailable."));
+  </script>
+{% endif %}

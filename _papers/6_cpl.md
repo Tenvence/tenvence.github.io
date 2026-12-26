@@ -1,6 +1,7 @@
 ---
 badge: AAAI 2023
 image: images/paper-images/cpl.png
+image_size: [1024, 353]
 order: 6
 ---
 

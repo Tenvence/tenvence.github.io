@@ -1,6 +1,7 @@
 ---
 badge: NeurIPS 2025
 image: images/paper-images/signvip.png
+image_size: [1024, 434]
 order: 2
 ---
 

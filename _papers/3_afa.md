@@ -1,6 +1,7 @@
 ---
 badge: ICLR 2025
 image: images/paper-images/afa.png
+image_size: [1024, 427]
 order: 3
 ---
 

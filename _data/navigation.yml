@@ -10,6 +10,7 @@ main:
     title: News
     icon: newspaper
     file: 1_news.md
+    preview: 5
     primary: true
   - id: research-experience
     title: Research Experience
@@ -22,16 +23,19 @@ main:
     label: Honors
     icon: emoji_events
     file: 3_honors_and_awards.md
+    preview: 5
   - id: selected-publications
     title: Selected Publications
     label: Featured
     icon: star
     file: 4_selected_publications.md
+    preview: 5
   - id: all-publications
     title: All Publications
     label: Papers
     icon: menu_book
     file: 5_all_publications.md
+    preview: 10
     primary: true
   - id: students
     title: Students

@@ -1,10 +1,11 @@
-{% comment %}Use a shared venue label and superscript the corresponding author symbol.{% endcomment %}
+{% assign dimensions = include.paper.image_size %}
 <div class="paper-box">
   <div class="paper-box-image">
-    <img src="{{ include.paper.image }}" alt="" loading="lazy">
+    <img src="{{ include.paper.image | relative_url }}" alt="" loading="lazy"
+      {% if dimensions %}width="{{ dimensions[0] }}" height="{{ dimensions[1] }}"{% endif %}>
   </div>
   <div class="paper-box-text">
     <span class="badge">{{ include.paper.badge }}</span>
-    {{ include.paper.content | replace: "<sup>✉</sup>", "✉" | replace: "✉", "<sup>✉</sup>" }}
+    {{ include.paper.content | replace: "✉", "<sup>✉</sup>" }}
   </div>
 </div>

@@ -1,6 +1,7 @@
 ---
 badge: ICML 2026
 image: images/paper-images/scale-erasure.png
+image_size: [1024, 621]
 order: 1
 ---
 

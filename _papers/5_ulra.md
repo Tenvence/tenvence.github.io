@@ -1,6 +1,7 @@
 ---
 badge: ACL 2023
 image: images/paper-images/ulra.png
+image_size: [1024, 617]
 order: 5
 ---
 

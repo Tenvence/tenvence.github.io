@@ -5,4 +5,12 @@
     <span class="md-symbol section-icon" aria-hidden="true">{{ include.item.icon }}</span>
   {% endunless %}
   {{ section_body | markdownify }}
+  {% if include.item.preview %}
+    <div class="pubs-more" data-preview="{{ include.item.preview }}" hidden>
+      <button type="button">
+        <span></span>
+        <span class="md-symbol" aria-hidden="true">expand_more</span>
+      </button>
+    </div>
+  {% endif %}
 </section>

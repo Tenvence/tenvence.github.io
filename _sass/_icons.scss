@@ -1,0 +1,28 @@
+/*! Academicons 1.8.0 by James Walsh, SIL OFL 1.1 (font) and MIT (CSS).
+ * Font Awesome Free 5.5.0 by @fontawesome, SIL OFL 1.1 (font) and MIT (CSS).
+ * https://github.com/jpswalsh/academicons | https://fontawesome.com/license/free */
+@font-face {
+  font-family: "Profile Academic";
+  src: url("../fonts/profile-academic.woff2") format("woff2");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Profile GitHub";
+  src: url("../fonts/profile-github.woff2") format("woff2");
+  font-display: block;
+}
+
+.ai, .fab {
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ai { font-family: "Profile Academic"; font-weight: 400; }
+.fab { font-family: "Profile GitHub"; }
+.ai-dblp::before { content: "\e818"; }
+.ai-google-scholar::before { content: "\e828"; }
+.ai-orcid-square::before { content: "\e841"; }
+.fa-github::before { content: "\f09b"; }
