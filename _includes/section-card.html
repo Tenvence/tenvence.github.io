@@ -1,0 +1,8 @@
+{% assign section_file = 'includes/' | append: include.item.file %}
+{% capture section_body %}{% include_relative {{ section_file }} %}{% endcapture %}
+<section class="section-card" aria-labelledby="{{ include.item.id }}">
+  {% unless include.item.id == 'about-me' %}
+    <span class="md-symbol section-icon" aria-hidden="true">{{ include.item.icon }}</span>
+  {% endunless %}
+  {{ section_body | markdownify }}
+</section>

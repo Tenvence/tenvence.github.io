@@ -1,16 +1,24 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button class="hidden"><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-home-item"><a href="#about-me" data-tip="Profile" aria-label="Profile"><i class="fas fa-home masthead__menu-icon" aria-hidden="true"></i><span class="masthead__menu-text">Profile</span></a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}" data-tip="{{ link.tip | default: link.title }}" aria-label="{{ link.title }}"><i class="fas {{ link.icon }} masthead__menu-icon" aria-hidden="true"></i><span class="masthead__menu-text">{{ link.title }}</span></a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+<nav class="section-nav" aria-label="Page sections">
+  {% for item in site.data.navigation.main %}
+    <a class="section-nav__item{% unless item.primary %} section-nav__extra{% endunless %}" href="#{{ item.id }}" target="_self" title="{{ item.title }}" aria-label="{{ item.title }}">
+      <span class="md-symbol" aria-hidden="true">{{ item.icon }}</span>
+      <span>{{ item.label | default: item.title }}</span>
+    </a>
+  {% endfor %}
+  <details class="section-nav__more">
+    <summary class="section-nav__item" aria-label="More sections">
+      <span class="md-symbol" aria-hidden="true">more_horiz</span>
+      <span>More</span>
+    </summary>
+    <div class="section-nav__menu">
+      {% for item in site.data.navigation.main %}
+        {% unless item.primary %}
+          <a href="#{{ item.id }}" target="_self" aria-label="{{ item.title }}">
+            <span class="md-symbol" aria-hidden="true">{{ item.icon }}</span>
+            {{ item.title }}
+          </a>
+        {% endunless %}
+      {% endfor %}
     </div>
-  </div>
-</div>
+  </details>
+</nav>

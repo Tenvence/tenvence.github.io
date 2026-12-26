@@ -1,985 +1,849 @@
-/* ==========================================================================
-   Custom look & feel
-   Added on top of Minimal Mistakes — visual polish only, no content changes.
-   ========================================================================== */
+/* Material 3 theme for the academic homepage. */
+@font-face {
+  font-family: Roboto;
+  src: url("../fonts/roboto-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
-/* Theme accent — the only place the colour is defined.
-   Change these three values to re-theme the site; every link colour, rule,
-   tinted border and shadow below derives from them. */
-$accent: #0e7490; // peacock cyan — links, rules, badges, active states
-$accent-dark: #0a5568; // hover text, toggle icon
-$accent-deep: #063846; // deepest shade: toggle hover, shadow tint
+@font-face {
+  font-family: Roboto;
+  src: url("../fonts/roboto-latin-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
-$ink: #0f172a;
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url("../fonts/material-symbols-rounded.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
 
-/* --------------------------------------------------------------------------
-   Page background — pure white canvas behind everything
-   -------------------------------------------------------------------------- */
+:root {
+  --md-sys-color-primary: #00687f;
+  --md-sys-color-on-primary: #fff;
+  --md-sys-color-primary-container: #cdeef6;
+  --md-sys-color-on-primary-container: #073e4d;
+  --md-sys-color-secondary-container: #d9eaf0;
+  --md-sys-color-on-secondary-container: #183e49;
+  --md-sys-color-surface: #f7fafb;
+  --md-sys-color-surface-container-lowest: #fff;
+  --md-sys-color-surface-container-low: #eff5f7;
+  --md-sys-color-surface-container: #e5eff2;
+  --md-sys-color-on-surface: #182124;
+  --md-sys-color-on-surface-variant: #44565d;
+  --md-sys-color-outline-variant: #d4e0e3;
+  --md-sys-color-outline: #75878d;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 999px;
+  --md-ref-typeface-plain: Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --md-sys-typescale-headline-large: 500 2rem/2.5rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-headline-small: 500 1.5rem/2rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-large: 500 1.375rem/1.75rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium: 500 1rem/1.5rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large: 400 1rem/1.5rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium: 400 0.875rem/1.25rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large: 500 0.875rem/1.25rem var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium: 500 0.75rem/1rem var(--md-ref-typeface-plain);
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --gutter: 24px;
+  --frame: 24px;
+  --card-padding: 28px;
+  --panel: var(--md-sys-color-surface-container-lowest);
+  --ink: var(--md-sys-color-on-surface);
+  --muted: var(--md-sys-color-on-surface-variant);
+  --primary: var(--md-sys-color-primary);
+  --line: var(--md-sys-color-outline-variant);
+}
 
 html {
-  background-color: #fff;
+  font-size: 100%;
+  scroll-padding-block: var(--frame);
+}
+
+html, body {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--ink);
 }
 
 body {
-  background-color: #fff;
+  font: var(--md-sys-typescale-body-large);
 }
 
 ::selection {
-  background: rgba($accent, 0.22);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
-/* --------------------------------------------------------------------------
-   Masthead — glass icon dock. Shared capsule skin below; layout is per mode:
-   a sticky right-hand column on wide screens, a bottom bar on narrow ones
-   (see the two media blocks after the nav-item rules).
-   -------------------------------------------------------------------------- */
-
-/* floating "liquid glass" capsule skin */
-.masthead {
-  z-index: 20;
-  width: auto;
-  margin: 0;
-  /* colourless glass: only a light frost */
-  background-color: transparent;
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  backdrop-filter: blur(10px) saturate(140%);
-  /* a visible hairline keeps the capsule readable without a shadow */
-  /* bevel: light from above, dark sides */
-  border: 1px solid;
-  border-color:
-    rgba(255, 255, 255, 0.98)
-    transparent
-    rgba(255, 255, 255, 0.98)
-    transparent;
-  border-radius: 999px;
-  /* inset only: a soft shade just under the lit edges makes the bevel read
-     on a near-white page, without casting anything outside the capsule */
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 3px 7px -4px rgba(30, 30, 30, 0.28),
-    inset 0 -3px 7px -4px rgba(30, 30, 30, 0.16),
-    inset 0 0 16px rgba(255, 255, 255, 0.18);
+@mixin symbol {
+  font: 400 24px/1 "Material Symbols Rounded";
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-.masthead__inner-wrap {
-  padding: 0;
+.md-symbol {
+  @include symbol;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  width: 1em;
+  height: 1em;
+  user-select: none;
 }
 
-/* the dock shrink-wraps the icon column; the base theme's 250px floor and
-   side paddings were for a bar spanning the page */
-.greedy-nav {
-  min-width: 0;
-  padding: 0;
+/* A common hover, focus and press state layer for interactive surfaces. */
+@mixin state-layer {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 150ms var(--md-sys-motion-easing-standard);
+  }
+  @media (hover: hover) {
+    &:hover::before { opacity: 0.08; }
+  }
+  &:focus-visible::before { opacity: 0.1; }
+  &:active::before { opacity: 0.14; }
 }
 
-/* The theme paints a yellow focus outline (#f89406) on every link; it pops back
-   as soon as the pointer leaves a clicked link, so drop it entirely. */
-a:focus,
-a:focus-visible {
+#main a:focus, #main button:focus, #main summary:focus {
   outline: none;
 }
 
-/* no tap highlight on the header items */
-.masthead a,
-.masthead button {
+#main a:focus-visible, #main button:focus-visible, #main summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+#main :is(button, summary, a) {
   -webkit-tap-highlight-color: transparent;
 }
 
-.masthead a:focus,
-.masthead button:focus,
-.masthead a:focus-visible,
-.masthead button:focus-visible {
-  outline: none;
-}
-
-/* the overflow toggle is a capsule inset equally on top / right / bottom */
-.greedy-nav > button {
-  right: 0;
-  top: 0;
-  bottom: 0;
-  height: auto;
-  border-radius: 999px;
-}
-
-/* dropdown menu: same glass language as the dock, opening to its left */
-.greedy-nav .hidden-links {
-  top: 0;
-  right: calc(100% + 10px);
-  min-width: 210px;
-  margin: 0;
-  padding: 6px;
-  background-color: rgba(255, 255, 255, 0.96);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 16px;
-  box-shadow:
-    0 20px 44px -20px rgba($accent-deep, 0.35),
-    0 2px 10px -2px rgba($accent-deep, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  overflow: hidden;
-
-  /* the base theme's up-pointing arrow carets were for a top bar */
-  &::before,
-  &::after {
-    content: none;
-  }
-
-  /* items keep the masthead class; drop the capsule's tooltip here */
-  .masthead__menu-item > a::after {
-    content: none;
-  }
-
-  /* dropdown rows show icon + text side by side */
-  .masthead__menu-icon {
-    margin-right: 0.55em;
-    font-size: 0.95em;
-  }
-
-  li {
-    border-top: 1px solid rgba($accent, 0.1);
-
-    &:first-child {
-      border-top: 0;
-    }
-  }
-
-  a {
-    display: block;
-    margin: 0;
-    padding: 0.6em 0.9em;
-    border-radius: 10px;
-    font-size: 0.86em;
-    color: #3f4a5a;
-
-    &:hover,
-    &:focus {
-      color: $accent;
-      background: transparent;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-    }
-  }
-}
-
-/* icon buttons fill the capsule; direction (row vs column) is per mode */
-.greedy-nav {
-  display: flex;
-  justify-content: center;
-}
-
-.greedy-nav .visible-links {
-  display: flex;
-  align-items: center;
+#main {
+  display: grid;
+  grid-template-columns: clamp(216px, 19.5vw, 264px) minmax(0, 1fr) 96px;
+  align-items: start;
+  gap: var(--gutter);
+  max-width: 1392px;
   margin: 0 auto;
+  padding: var(--frame);
+  animation: none;
+
+  &::after { display: none; }
 }
 
-/* Let the masthead's translucent background show through the navigation. */
-.greedy-nav {
-  background: transparent;
-}
-
-/* Keep Profile visible and aligned with the other navigation items.
-   Must be flex (not the theme's block) so its button stretches into the
-   same capsule size as every other slice. */
-.greedy-nav .visible-links .masthead__menu-home-item {
-  display: flex !important;
-}
-
-/* Match the overflow toggle to the masthead without changing its footprint. */
-.greedy-nav > button {
-  width: calc(#{$navicon-width} + 1.9rem);
-  border: 0;
-  border-radius: 999px;
-  color: $accent-dark;
-  background-color: transparent;
-  box-shadow: none;
-  transition: color 0.2s ease;
-
-  &:hover,
-  &.close {
-    color: $accent-deep;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $accent;
-    outline-offset: 3px;
-  }
-
-  .navicon,
-  .navicon::before,
-  .navicon::after {
-    width: 20px;
-    height: 2px;
-    border-radius: 999px;
-    background: currentColor;
-  }
-
-  .navicon::before {
-    top: -6px;
-  }
-
-  .navicon::after {
-    bottom: -6px;
-  }
-
-  &.close .navicon {
-    background: transparent;
-
-    &::before,
-    &::after {
-      top: 0;
-      bottom: auto;
-    }
-  }
-}
-
-/* Replace the theme's hover underline with the custom underline below. */
-.greedy-nav .visible-links a::before {
-  content: none;
-}
-
-/* icon-only buttons: the label moves into a tooltip capsule and the dropdown */
-.masthead__menu-item > a {
-  position: relative;
-  /* big, capsule-shaped click area; fills its slice so neighbours touch */
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 0.75em 0.72em;
-  border-radius: 999px;
-  color: $accent;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-
-  /* tooltip: section name in a light frosted capsule beside the icon */
-  &::after {
-    content: attr(data-tip);
-    position: absolute;
-    top: 50%;
-    left: auto;
-    right: calc(100% + 10px);
-    padding: 0.5em 1.05em;
-    border: 1px solid rgba($accent, 0.16);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
-    color: $accent;
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    box-shadow: 0 12px 26px -12px rgba($accent-deep, 0.35);
-    opacity: 0;
-    transform: translateY(-50%) translateX(4px);
-    pointer-events: none;
-    transition:
-      opacity 0.18s ease,
-      transform 0.18s ease;
-  }
-
-  /* only a real hover paints the capsule — a clicked or tapped link keeps
-     no background (touch browsers would otherwise stick the hover on it) */
-  @media (hover: hover) {
-    &:hover {
-      color: $accent-dark;
-      background: rgba($accent, 0.1);
-      text-decoration: none;
-    }
-
-    &:hover::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-  }
-
-  /* keyboard focus still gets the capsule and the tooltip */
-  &:focus-visible {
-    color: $accent-dark;
-    background: rgba($accent, 0.1);
-    text-decoration: none;
-  }
-
-  &:focus-visible::after {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-  }
-}
-
-/* click feedback: a dip-and-spring with an expanding ping ring. Driven by a
-   class (custom.js) instead of :active so even quick taps play it fully. */
-@keyframes nav-tap {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba($accent, 0.35);
-  }
-  35% {
-    transform: scale(0.86);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 15px rgba($accent, 0);
-  }
-}
-
-.masthead__menu-item > a.nav-tapped {
-  animation: nav-tap 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .masthead__menu-item > a.nav-tapped {
-    animation: none;
-  }
-}
-
-.greedy-nav .visible-links .masthead__menu-text {
-  display: none;
-}
-
-/* each item takes an equal share of the capsule, so the click areas of
-   adjacent buttons are tangent with no dead space between them; min sizes
-   zeroed so short docks still divide evenly instead of overflowing */
-.greedy-nav .visible-links > li {
-  display: flex;
-  flex: 1 1 0;
+/* Let Grid own the columns in place of the theme's floated layout. */
+#main .page, #main .page__inner-wrap, #main .page__content {
+  float: none;
+  width: auto;
   min-width: 0;
-  min-height: 0;
+  margin: 0;
+  padding: 0;
 }
-
-.masthead__menu-icon {
-  /* match the section-title icons: 0.78em of the 1.6em h1 ≈ 1.25em here;
-     fixed width so every glyph occupies the same box (like fa-fw) */
-  font-size: 1.25em;
-  width: 1.25em;
-  text-align: center;
-}
-
-/* --------------------------------------------------------------------------
-   Wide: profile / content / dock as three centred columns with equal gaps.
-   The dock is a real layout column (like the profile sidebar) and sticks
-   vertically centred while the page scrolls.
-   -------------------------------------------------------------------------- */
-
-@include breakpoint($large) {
-  #main {
-    display: flex;
-    column-gap: 3em;
-
-    /* the clearfix pseudo-element would become a phantom flex item */
-    &::after {
-      display: none;
-    }
-  }
-
-  #main > .sidebar {
-    flex: 0 0 15.25%;
-    margin: 0;
-    /* hug the card's height so its sticky positioning has room to slide */
-    align-self: flex-start;
-  }
-
-  #main > .page {
-    flex: 1 1 auto;
-    float: none;
-    width: auto;
-    min-width: 0;
-    margin: 0;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  #main > .masthead {
-    position: sticky;
-    /* top offset and height are set by JS to match the profile column */
-    align-self: flex-start;
-    flex: 0 0 auto;
-    /* vertical capsule: a little extra padding into the rounded ends */
-    padding: 8px 5px;
-  }
-
-  /* let the icons spread through the capsule's full (profile-matched) height */
-  #main > .masthead .masthead__inner-wrap,
-  #main > .masthead .masthead__menu,
-  #main > .masthead .greedy-nav,
-  #main > .masthead .visible-links {
-    height: 100%;
-  }
-
-  .greedy-nav .visible-links {
-    flex-direction: column;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Narrow: no room for a third column — the dock turns into a horizontal
-   capsule floating at the bottom edge, tooltips popping above it.
-   "not all and (min-width)" is the exact complement of the wide breakpoint,
-   so fractional viewports can't fall into a gap between the two modes.
-   -------------------------------------------------------------------------- */
-
-@media not all and (min-width: 57.8125em) {
-  .masthead {
-    position: fixed;
-    top: auto;
-    bottom: calc(0.9em + env(safe-area-inset-bottom, 0px));
-    /* span the page content's width (#main's 1em side padding) */
-    left: 1em;
-    right: 1em;
-    transform: none;
-    /* a taller bar: more room for the buttons' click areas */
-    padding: 8px 10px;
-    /* heavy frosted fill: content scrolls beneath the full-width bar */
-    background-color: rgba(255, 255, 255, 0.72);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    backdrop-filter: blur(22px) saturate(180%);
-  }
-
-  /* let the buttons' slices cover the bar's full width */
-  .greedy-nav .visible-links {
-    width: 100%;
-  }
-
-  /* keep the footer out from behind the floating bar */
-  #main {
-    padding-bottom: 6em;
-  }
-
-  /* tooltip pops above the bar instead of beside the icon; --tip-shift
-     (set by custom.js) nudges edge tooltips back inside the bar */
-  .masthead__menu-item > a::after {
-    top: auto;
-    right: auto;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(4px);
-  }
-
-  .masthead__menu-item > a:hover::after,
-  .masthead__menu-item > a:focus-visible::after {
-    transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0);
-  }
-
-  /* the dropdown would open upwards from the bar */
-  .greedy-nav .hidden-links {
-    top: auto;
-    right: 0;
-    bottom: calc(100% + 10px);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Sidebar — accent avatar ring, stronger name
-   -------------------------------------------------------------------------- */
-
-.author__avatar img {
-  /* photo background is cut out; the ring is a thin line with a small gap */
-  padding: 3.5px;
-  border: 1px solid rgba($accent, 0.3);
-  background: transparent;
-  border-radius: 50%;
-  box-shadow: none;
-  transition: box-shadow 0.25s ease;
-
-  &:hover {
-    box-shadow: 0 18px 40px -20px rgba($accent, 0.45);
-  }
-}
-
-@media (max-width: 40em) {
-  .author__avatar img {
-    padding: 2px;
-  }
-}
-
-.sidebar .author__name {
-  font-family: $serif;
-  /* 900 maps to Songti SC Black for 王聪, Georgia still renders its bold */
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: $ink;
-}
-
-.author__urls li a {
-  transition: color 0.18s ease;
-
-  &:hover {
-    color: $accent;
-    text-decoration: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Headings
-   -------------------------------------------------------------------------- */
 
 .page__content {
-  h1 {
-    position: relative;
-    margin-top: 1.5em;
-    padding-bottom: 0.45em;
-    border-bottom: 0;
-    font-family: $serif;
-    font-size: 1.6em;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: $ink;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+}
+
+.section-card, .profile-panel, .section-nav {
+  background-color: var(--panel);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+.profile-panel, .section-nav {
+  position: sticky;
+  top: var(--frame);
+  max-height: calc(100vh - 2 * var(--frame));
+  max-height: calc(100dvh - 2 * var(--frame));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* Profile and contact actions */
+.profile {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 28px 20px 20px;
+  gap: 16px;
+}
+
+.profile__photo {
+  width: 152px;
+  max-width: 80%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary-container);
+}
+
+.profile__identity {
+  h2 {
+    margin: 0 0 8px;
+    font: var(--md-sys-typescale-headline-small);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font: var(--md-sys-typescale-body-medium);
+    text-wrap: balance;
+  }
+  .profile__location {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    .md-symbol { font-size: 18px; }
+  }
+}
+
+.profile__links {
+  align-self: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+
+  li { margin: 0; }
+  a {
+    @include state-layer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    text-decoration: none;
+    font: var(--md-sys-typescale-label-large);
+    color: var(--ink);
 
     &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 4.5em;
-      border-radius: 999px;
-      background: $accent;
-      transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      @include symbol;
+      content: "arrow_outward";
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 18px;
     }
+    &:hover { color: var(--primary); }
+  }
+  i {
+    color: var(--primary);
+    font-size: 20px;
+    width: 24px;
+  }
+}
 
-    &:hover::after {
-      width: var(--title-w, 100%);
-    }
+/* Navigation rail, shared with the compact bottom bar */
+.section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 8px;
+  height: var(--rail-height, auto);
+  z-index: 20;
+}
 
-    /* theme-coloured glyph leading the title text; the glyph itself is
-       chosen per section id below, so the markdown stays pure Markdown */
-    &::before {
-      margin-right: 0.42em;
-      font-family: "Font Awesome 5 Free";
-      font-size: 0.78em;
-      font-weight: 900;
-      color: $accent;
-      /* FA glyphs ride low on the baseline; nudge up to centre on the caps */
-      vertical-align: 0.06em;
-      -webkit-font-smoothing: antialiased;
+.section-nav__item {
+  display: flex;
+  flex: 1 0 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+  text-decoration: none;
+  font: var(--md-sys-typescale-label-medium);
+  letter-spacing: 0.12px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--muted);
+  cursor: pointer;
+
+  .md-symbol {
+    @include state-layer;
+    width: 56px;
+    height: 32px;
+    border-radius: var(--md-sys-shape-corner-full);
+    transition: background-color 200ms var(--md-sys-motion-easing-standard),
+                font-variation-settings 200ms var(--md-sys-motion-easing-standard);
+  }
+
+  &:visited { color: var(--muted); }
+  &:hover, &:focus-visible {
+    color: var(--ink);
+    text-decoration: none;
+    .md-symbol::before { opacity: 0.08; }
+  }
+  &:active .md-symbol::before { opacity: 0.14; }
+
+  &[aria-current], &.is-current, details[open] & {
+    color: var(--ink);
+    font-weight: 700;
+    .md-symbol {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-variation-settings: "FILL" 1;
     }
+  }
+}
+
+.section-nav__more { display: none; }
+
+.section-nav__menu {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 8px);
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--panel);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: 0 4px 8px 3px rgba(21, 40, 46, 0.13), 0 1px 3px rgba(21, 40, 46, 0.2);
+
+  a {
+    @include state-layer;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 12px;
+    color: var(--ink);
+    border-radius: var(--md-sys-shape-corner-medium);
+    font: var(--md-sys-typescale-label-large);
+    text-decoration: none;
+    &[aria-current] {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+  }
+}
+
+/* Only the icon and title share a row. */
+.section-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: var(--card-padding);
+  row-gap: 16px;
+  overflow-wrap: anywhere;
+
+  > * {
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .section-icon {
+    grid-area: 1 / 1;
+    align-self: center;
+    color: var(--primary);
+    font-size: 28px;
+    margin-right: 12px;
+  }
+
+  h1 {
+    grid-area: 1 / 2;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: var(--md-sys-typescale-headline-small);
+    letter-spacing: -0.35px;
+    scroll-margin-top: var(--card-padding);
   }
 
   h2 {
-    position: relative;
-    padding-left: 0.75em;
-    font-size: 1.2em;
-    font-weight: 700;
-    color: #1e293b;
+    color: var(--primary);
+    font: var(--md-sys-typescale-title-large);
+    margin-top: 4px;
+  }
 
-    &::before {
+  > p { margin: 0; }
+
+  a {
+    color: var(--primary);
+    text-underline-offset: 3px;
+    text-decoration-color: var(--md-sys-color-outline);
+    &:hover { text-decoration-thickness: 2px; }
+  }
+
+  ul { padding-inline-start: 1.25rem; }
+  li {
+    margin-bottom: 8px;
+    &::marker { color: var(--primary); }
+    &:last-child { margin-bottom: 0; }
+  }
+  /* Keep names and bibliographic details upright. */
+  em {
+    font-style: normal;
+    font-synthesis-style: none;
+    font-weight: 500;
+  }
+  strong { font-weight: 600; }
+  strong em { font-weight: inherit; }
+}
+
+.section-card[aria-labelledby="about-me"] {
+  background: var(--panel) url("../../images/profile-shapes.svg") no-repeat right top;
+  background-size: auto 72px;
+  @media screen {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 24%, transparent);
+  }
+  color: var(--md-sys-color-on-primary-container);
+  row-gap: 12px;
+
+  h1 {
+    grid-column: 1 / -1;
+    font: var(--md-sys-typescale-headline-large);
+    letter-spacing: -0.7px;
+    margin-bottom: 4px;
+  }
+  em {
+    color: var(--primary);
+    font-style: italic;
+  }
+  a {
+    color: #00566b;
+    font-weight: 500;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* One expand/collapse action at the end of each long list. */
+.pubs-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: -8px;
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+
+  button {
+    @include state-layer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 10px 8px 10px 12px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    color: var(--primary);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: 0.1px;
+
+    /* Keep the 40px visual height and a 48px touch target. */
+    &::after {
       content: "";
       position: absolute;
-      left: 0;
-      top: 0.32em;
-      bottom: 0.32em;
-      width: 3px;
-      border-radius: 999px;
-      background: $accent;
+      inset: -4px 0;
     }
+    .md-symbol {
+      font-size: 20px;
+      transition: transform 200ms var(--md-sys-motion-easing-standard);
+    }
+    &[aria-expanded="true"] .md-symbol { transform: rotate(180deg); }
   }
 }
 
-/* --------------------------------------------------------------------------
-   Section-title glyphs, keyed by each heading's id — the Font Awesome
-   codepoint lives here in CSS so the markdown files stay pure Markdown
-   -------------------------------------------------------------------------- */
+.pub-hidden { display: none !important; }
 
-#news::before { content: "\f06d"; }                     /* fire */
-#research-experience::before { content: "\f0c3"; }      /* flask */
-#honors-and-awards::before { content: "\f559"; }        /* award */
-#selected-publications::before { content: "\f005"; }    /* star */
-#all-publications::before { content: "\f02d"; }         /* book */
-#students::before { content: "\f19d"; }                 /* graduation-cap */
-#academic-services::before { content: "\f0c0"; }        /* users */
-
-#news + ul > li > code:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: baseline;
-  width: 7em;
-  height: 1.45em;
+/* News stays readable as a date column and a fluid text column. */
+#news ~ ul {
   padding: 0;
-  border: 1px solid $accent;
-  border-radius: 999px;
-  background-color: rgba($accent, 0.09);
-  box-shadow: none;
-  color: $accent;
-  font-family: inherit;
-  font-size: 0.8em;
-  font-variant-numeric: lining-nums proportional-nums;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
+  list-style: none;
+  font: var(--md-sys-typescale-body-medium);
+  letter-spacing: 0.15px;
+  color: var(--muted);
 
-  &::before,
-  &::after {
-    content: none;
+  strong {
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  em {
+    color: var(--ink);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 12px 0 12px 108px;
+    border-top: 1px solid var(--line);
+    &:last-child { padding-bottom: 0; }
+  }
+
+  code {
+    position: absolute;
+    left: 0;
+    padding: 0 8px;
+    border: 0;
+    background: var(--md-sys-color-surface-container-low);
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: none;
+    color: var(--primary);
+    font: var(--md-sys-typescale-label-large);
+    font-variant-numeric: tabular-nums;
+    &::before, &::after { content: none; }
   }
 }
-
-/* --------------------------------------------------------------------------
-   Links — colored, offset underline that darkens on hover
-   -------------------------------------------------------------------------- */
-
-.page__content a {
-  color: $accent;
-  text-decoration-color: rgba($accent, 0.35);
-  text-underline-offset: 2px;
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
-
-  &:hover {
-    color: $accent-dark;
-    text-decoration-color: rgba($accent-dark, 0.7);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Research experience — institution logos beside each entry
-   -------------------------------------------------------------------------- */
 
 .page__content .experience-list {
-  // Match the visible text across two lines, accounting for space above and below the glyphs.
-  $logo-top-inset: 0.35em;
-  $logo-height: calc(2lh - #{$logo-top-inset} - 0.2em);
-
+  padding-left: 0;
   list-style: none;
-  padding-inline-start: 0;
 
-  > li {
+  li {
     position: relative;
-    min-height: 2lh;
-    padding-inline-start: calc(#{$logo-height} + 0.75em);
-    margin-bottom: 1em;
+    min-height: 48px;
+    padding-left: 64px;
+    margin-bottom: 20px;
+    &:last-child { margin-bottom: 0; }
   }
-
-  > li > img {
+  strong em {
+    color: var(--primary);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  img {
     position: absolute;
-    inset-block-start: $logo-top-inset;
-    inset-inline-start: 0;
-    width: $logo-height;
-    height: $logo-height;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Publication cards
-   -------------------------------------------------------------------------- */
+/* Let roles, awards and names lead their supporting details. */
+.experience-list, #honors-and-awards ~ ul, #students ~ ul ul, #academic-services ~ ul {
+  color: var(--muted);
+  strong { color: var(--ink); }
+}
 
-.paper-box {
-  position: relative;
-  display: flex;
-  justify-content: left;
-  align-items: center;
-  flex-direction: row;
-  flex-wrap: wrap;
-  padding: 1.6em;
-  margin: 0 0 1.75em;
-  background: #fff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 18px;
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 16px 36px -26px rgba(15, 23, 42, 0.55);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+/* A student’s affiliation may appear between their name and a venue. */
+#students ~ ul ul > li > strong ~ strong,
+#academic-services ~ ul > li > strong {
+  color: var(--primary);
+}
 
-  @media (hover: hover) {
-    &:hover {
-      transform: translateY(-3px);
-      border-color: rgba($accent, 0.35);
-      box-shadow:
-        0 2px 4px rgba(15, 23, 42, 0.04),
-        0 24px 48px -26px rgba($accent, 0.55);
-    }
-  }
+/* Wrap between venues. Long review histories can still wrap within a venue. */
+#academic-services ~ ul ul {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--md-sys-typescale-body-medium);
+  font-variant-numeric: tabular-nums;
 
-  .paper-box-image {
-    justify-content: center;
-    display: flex;
-    width: 100%;
-    order: 2;
-
-    img {
-      max-width: 400px;
-      width: 100%;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow:
-        0 14px 30px -18px rgba(15, 23, 42, 0.55),
-        0 2px 6px rgba(15, 23, 42, 0.10);
-      object-fit: cover;
-      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-  }
-
-  .paper-box-text {
+  li {
+    display: inline-block;
     max-width: 100%;
-    order: 1;
+    margin: 0 0.25rem 0 0;
+    vertical-align: baseline;
   }
 
-  @media (hover: hover) {
-    &:hover .paper-box-image img {
-      transform: scale(1.02);
-    }
-  }
-
-  @include breakpoint($medium) {
-    .paper-box-image {
-      justify-content: left;
-      min-width: 200px;
-      max-width: 40%;
-      order: 1;
-    }
-
-    .paper-box-text {
-      justify-content: left;
-      padding-left: 2em;
-      max-width: 60%;
-      order: 2;
-    }
-
-    /* pill sits on the content origin: same top as the title,
-       same left as the figure */
-    .badge {
-      top: 1.6rem;
-      left: 1.6rem;
-      padding: 0.3em 0.9em;
-      font-size: 0.68em;
-      line-height: 1.3;
-      border-radius: 999px;
-    }
-  }
-
-  /* stacked card: the venue tab becomes an inline pill leading the title
-     line — same type size as the title, text centred in the pill and on the
-     title's baseline, without adding a line */
-  @media (max-width: 47.99em) {
-    .badge {
-      position: static;
-      display: inline-block;
-      vertical-align: baseline;
-      margin: 0 0.4em 0 0;
-      padding: 0.12em 0.5em;
-      font-size: 1em;
-      line-height: 1.2;
-      border-radius: 999px;
-      box-shadow: none;
-    }
-  }
-
-  @media (max-width: 40em) {
-    padding: 1.25em;
-    border-radius: 14px;
+  strong {
+    font: var(--md-sys-typescale-title-medium);
+    white-space: nowrap;
   }
 }
 
-/* venue label: compact corner tab while the card is stacked (mobile),
-   a pill aligned with the card's content margins on wider screens */
-.badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 0.26em 0.8em;
-  color: #fff;
-  background: $accent;
-  font-size: 0.6em;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  border-radius: 16px 0 10px 0;
-  box-shadow: 0 10px 20px -10px rgba($accent-deep, 0.8);
-  white-space: nowrap;
-  z-index: 2;
-}
-
-/* --------------------------------------------------------------------------
-   Lists — a touch more breathing room
-   -------------------------------------------------------------------------- */
-
-.page__content {
-  > ul > li {
-    margin-bottom: 0.4em;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Publications — collapse to recent entries behind a pill toggle
-   -------------------------------------------------------------------------- */
-
-.pub-hidden {
-  display: none !important;
-}
-
-.pubs-toggle {
-  /* span the full width of the list above, label centred */
-  display: flex;
-  justify-content: center;
-  width: 100%;
+/* Selected publications form one collection, with dividers between papers. */
+.paper-box {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
-  gap: 0.5em;
-  margin: 0.3em 0 0.8em;
-  padding: 0.42em 1.05em;
-  border: 1px solid rgba($accent, 0.22);
-  border-radius: 999px;
-  background: rgba($accent, 0.06);
-  box-shadow:
-    0 1px 2px rgba($accent-deep, 0.08),
-    0 8px 20px -12px rgba($accent, 0.45);
-  color: $accent;
-  font-size: 0.88em;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.18s ease,
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
+  padding: 8px 0;
 
-  /* chevron: points down while collapsed, up once expanded */
-  &::after {
-    content: "";
-    width: 0.42em;
-    height: 0.42em;
-    border-right: 1.6px solid currentColor;
-    border-bottom: 1.6px solid currentColor;
-    transform: rotate(45deg) translate(0, -0.1em);
-    transition: transform 0.2s ease;
-  }
-
-  &[aria-expanded="true"]::after {
-    transform: rotate(225deg) translate(-0.06em, -0.06em);
-  }
-
-  &:hover {
-    background: rgba($accent, 0.12);
-    border-color: rgba($accent, 0.35);
-    box-shadow:
-      0 2px 4px rgba($accent-deep, 0.1),
-      0 12px 26px -12px rgba($accent, 0.5);
-    transform: translateY(-1px);
-  }
-
-  /* a clicked button keeps focus, so the ring just sits there afterwards;
-     drop it, same as the masthead links above */
-  &:focus,
-  &:focus-visible {
-    outline: none;
+  & + & {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Scroll affordances (markup injected by assets/js/custom.js)
-   -------------------------------------------------------------------------- */
+.paper-box-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 2 / 1;
+  border: 1px solid var(--line);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: white;
+}
+
+.paper-box-text {
+  font: var(--md-sys-typescale-body-medium);
+  color: var(--muted);
+  img { max-width: 100%; }
+  p { margin: 8px 0 0; }
+  p:first-of-type { margin-top: 0; }
+  p:first-of-type > strong:first-of-type {
+    font: var(--md-sys-typescale-title-medium);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  p:first-of-type > strong ~ strong { color: var(--primary); }
+}
+
+.badge {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  color: var(--md-sys-color-on-primary-container);
+  background: var(--md-sys-color-primary-container);
+  border-radius: var(--md-sys-shape-corner-small);
+  font: var(--md-sys-typescale-label-medium);
+}
+
+#all-publications ~ ul {
+  list-style: none;
+  padding-left: 0;
+  li {
+    color: var(--muted);
+    margin-bottom: 16px;
+    &:last-child { margin-bottom: 0; }
+    > strong:first-child { color: var(--ink); }
+    /* Title, author, then venue. Preprints have no third field. */
+    > strong:nth-of-type(3) { color: var(--primary); }
+  }
+}
+
+#students ~ ul {
+  padding: 0;
+  list-style: none;
+  > li {
+    margin: 0 0 20px;
+    &:last-child { margin-bottom: 0; }
+    > strong { color: var(--primary); }
+  }
+}
+
+.site-footer {
+  text-align: center;
+  padding: 32px 0 12px;
+  font: var(--md-sys-typescale-body-medium);
+  color: var(--muted);
+  p { margin: 0; }
+  .site-footer__dot { margin: 0 6px; }
+}
 
 .scroll-progress {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0 0 auto;
   height: 3px;
-  width: 0;
-  z-index: 100;
-  background: $accent;
-  box-shadow: 0 0 12px rgba($accent, 0.35);
+  z-index: 30;
+  background: var(--primary);
+  transform-origin: left;
+  transform: scaleX(0);
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   Motion
-   -------------------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* The profile shifts above the content before the side rail turns into a bar. */
+@media (max-width: 73em) {
+  :root {
+    --gutter: 16px;
+    --frame: 16px;
+    --card-padding: 24px;
   }
+  #main { grid-template-columns: 224px minmax(0, 1fr) 88px; }
+  .profile { padding-inline: 16px; }
+  .profile__identity h2 { font: var(--md-sys-typescale-title-large); }
+  .section-card[aria-labelledby="about-me"] { background-size: auto 60px; }
+}
 
-  .reveal.is-in {
-    opacity: 1;
-    transform: none;
+@media (max-width: 62em) {
+  #main { grid-template-columns: minmax(0, 1fr) 88px; }
+  .profile-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
+  .profile {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 20px;
+    padding: 20px 24px 12px;
+    text-align: left;
+  }
+  .profile__photo { width: 88px; max-width: none; }
+  .profile__identity {
+    justify-self: stretch;
+    h2 { margin-bottom: 4px; }
+    p { text-wrap: wrap; }
+    .profile__location { justify-content: flex-start; margin-top: 4px; }
+  }
+  .profile__links {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: space-around;
+    padding-top: 4px;
+    a {
+      gap: 8px;
+      padding-inline: 8px;
+    }
+    a::after { content: none; }
+  }
+  .section-nav {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    height: auto;
+  }
+  .section-nav__item { flex-basis: 60px; }
+}
+
+@media (max-width: 47.99em) {
+  :root {
+    --card-padding: 20px;
+    --bottom-nav: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  #main {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: calc(var(--bottom-nav) + 16px);
+  }
+  html { scroll-padding-bottom: calc(var(--bottom-nav) + 16px); }
+  .profile-panel, .section-card { border-radius: 20px; }
+  .section-nav {
+    position: fixed;
+    inset: auto 0 0;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    height: var(--bottom-nav);
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    overflow: visible;
+    background: var(--md-sys-color-surface-container);
+    border-radius: 0;
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  .section-nav__item, .section-nav__more { flex: 1 1 0; }
+  .section-nav__extra { display: none; }
+  .section-nav__more {
+    display: block;
+    summary {
+      list-style: none;
+      height: 100%;
+      &::-webkit-details-marker { display: none; }
+    }
+  }
+  .section-card h1 { font: var(--md-sys-typescale-title-large); }
+  .section-card[aria-labelledby="about-me"] {
+    background-size: auto 48px;
+    h1 { font-size: 1.75rem; line-height: 2.25rem; }
+  }
+  .paper-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .paper-box-image {
+    order: 2;
+    img { max-width: 460px; margin-inline: auto; }
+  }
+}
+
+@media (max-width: 37.5em) {
+  :root { --frame: 12px; --gutter: 12px; }
+  .profile {
+    gap: 12px;
+    padding: 20px 16px 12px;
+  }
+  .profile__photo { width: 76px; }
+  .profile__links {
+    padding: 0;
+    border: 0;
+    li { flex: auto; }
+    a {
+      justify-content: center;
+      padding: 0;
+      border-radius: var(--md-sys-shape-corner-full);
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+    i { font-size: 24px; }
+  }
+  .section-card {
+    row-gap: 12px;
+    .section-icon { font-size: 24px; margin-right: 8px; }
+  }
+  .section-card[aria-labelledby="about-me"] {
+    background-size: 41% auto;
+    h1 { font: var(--md-sys-typescale-headline-small); }
+  }
+  #news ~ ul li { padding-left: 0; }
+  #news ~ ul code {
+    position: static;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .page__content .experience-list {
+    li { padding-left: 48px; }
+    img { width: 36px; height: 36px; }
+  }
+}
+
+@media (max-width: 24em) {
+  :root { --card-padding: 16px; }
+  .profile__identity h2 { font-size: 1.25rem; }
+  .section-card .section-icon { display: none; }
+  .section-nav__item { font-size: 0.6875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+  #main *, #main *::before, #main *::after { transition: none; }
 }
-
-/* --------------------------------------------------------------------------
-   Footer — one quiet line
-   -------------------------------------------------------------------------- */
-
-.site-footer {
-  clear: both;
-  margin: 0;
-  padding: 31.75px 1em 47px;
-  text-align: center;
-}
-
-.site-footer__legal {
-  margin: 0;
-  font-size: 0.8em;
-  color: #6b7280;
-}
-
-.site-footer__dot {
-  margin: 0 0.35em;
-  opacity: 0.6;
-}
-
-/* --------------------------------------------------------------------------
-   Print — keep it plain
-   -------------------------------------------------------------------------- */
 
 @media print {
-  body {
-    background: #fff;
+  html, body, .section-card, .section-card[aria-labelledby="about-me"] {
+    background: white;
+    color: black;
   }
-
-  .paper-box {
-    border: 0;
-    box-shadow: none;
-    transform: none;
-  }
-
-  /* never hide content that has not been scrolled into view yet */
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* print the full publication list, not the collapsed view */
-  li.pub-hidden {
-    display: list-item !important;
-  }
-
-  .paper-box.pub-hidden {
-    display: flex !important;
-  }
-
-  ul.pub-hidden,
-  h2.pub-hidden {
-    display: block !important;
-  }
-
-  .pubs-toggle,
-  .scroll-progress,
-  .site-footer {
-    display: none;
-  }
+  #main, .page__content, .section-card { display: block; padding: 0; }
+  .section-card { margin-top: 24px; }
+  .profile-panel { position: static; max-height: none; }
+  .section-nav, .section-icon, .pubs-more, .scroll-progress { display: none; }
+  li.pub-hidden { display: list-item !important; }
+  .paper-box.pub-hidden { display: grid !important; }
+  ul.pub-hidden, h2.pub-hidden { display: block !important; }
+  .paper-box, .experience-list > li { break-inside: avoid; }
 }
