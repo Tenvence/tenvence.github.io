@@ -33,10 +33,10 @@ google_site_verification:
 bing_site_verification:
 baidu_site_verification:
 
-# Section Markdown is included by the homepage, never published separately.
+# Exclude the files from the output but keep their directory in Jekyll's watcher.
 include: [_pages]
 exclude:
-  - _pages/includes
+  - "_pages/includes/*.md"
   - docs
   - google_scholar_crawler
   - AGENTS.md

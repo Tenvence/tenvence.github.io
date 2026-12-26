@@ -13,4 +13,4 @@ if command -v lsof >/dev/null 2>&1; then
   done
 fi
 
-bundle exec jekyll liveserve
+exec bundle exec jekyll serve --livereload
