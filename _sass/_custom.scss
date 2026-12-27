@@ -693,6 +693,53 @@ sup {
   }
   p:first-of-type > strong ~ strong { color: var(--primary); }
 
+  .spotlight-badge, .repo-badge {
+    display: inline-flex;
+    vertical-align: middle;
+    max-width: 100%;
+    align-items: center;
+    background: #555;
+    color: white;
+    font: 400 11px/14px var(--md-ref-typeface-plain);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    strong {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+  }
+  .spotlight-badge {
+    padding: 6px 10px 6px 0;
+    gap: 10px;
+    text-align: center;
+    text-wrap: balance;
+    strong { background: #e05d44; margin-block: -6px; }
+  }
+  .repo-badge {
+    strong {
+      @extend .fa-github;
+      gap: 6px;
+      &::before {
+        @extend .fab;
+        font-size: 14px;
+        font-weight: 400;
+      }
+    }
+    /* Shields supplies only the live, regular-weight number. */
+    img {
+      width: 52px;
+      height: 28px;
+      padding: 3px 5px;
+      background: #007ec6;
+      object-fit: contain;
+    }
+  }
+
   /* Keep the focus ring around the badge and follow its transparent corners. */
   a:has(> img:only-child) {
     display: inline-flex;
@@ -923,6 +970,11 @@ sup {
 @media (max-width: 24em) {
   :root { --card-padding: 16px; }
   .profile__identity h2 { font-size: 1.25rem; }
+  .paper-box-text {
+    .spotlight-badge, .repo-badge { font-size: 10px; letter-spacing: 0.04em; }
+    .spotlight-badge strong, .repo-badge strong { gap: 4px; padding-inline: 6px; }
+    .repo-badge img { width: 44px; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

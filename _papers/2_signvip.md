@@ -25,4 +25,5 @@ Shiwei Gan,
 **TL;DR:**
 We propose SignViP for sign language video generation, which adopts discrete tokenization to integrate and represent multiple fine-grained conditions.
 
-![Static Badge](https://img.shields.io/badge/Spotlight_Paper-Top_(77%2B688)%2F21575%3D3.55%25_submissions-gray?style=for-the-badge&labelColor=red)
+**SPOTLIGHT** Top (77+688)/21575=3.55% submissions
+{: .spotlight-badge}

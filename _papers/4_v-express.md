@@ -24,7 +24,10 @@ Wei Yang;
 
 **TL;DR:** We propopse V-Express for talking-head generation, which adpots conditional dropout to balance the control strengths of mutiple conditions.
 
-![GitHub Repo stars](https://img.shields.io/github/stars/tencent-ailab/V-Express?style=for-the-badge&logo=github)
-![GitHub forks](https://img.shields.io/github/forks/tencent-ailab/V-Express?style=for-the-badge&logo=github)
+**Stars** ![GitHub stars](https://img.shields.io/github/stars/tencent-ailab/V-Express?style=flat-square&label=&color=007ec6)
+{: .repo-badge}
+
+**Forks** ![GitHub forks](https://img.shields.io/github/forks/tencent-ailab/V-Express?style=flat-square&label=&color=007ec6)
+{: .repo-badge}
 
 [![tencent-ailab/V-Express Trendshift](https://trendshift.io/api/badge/repositories/10473)](https://trendshift.io/repositories/10473)
