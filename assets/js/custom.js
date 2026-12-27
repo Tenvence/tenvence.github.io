@@ -7,8 +7,6 @@
   const indicator = rail.querySelector(".section-nav__indicator");
   const profile = main.querySelector(".profile-panel");
   const panels = [profile, ...cards];
-  const more = rail.querySelector("details");
-  const summary = more.querySelector("summary");
   const links = rail.querySelectorAll("a");
   const progress = document.querySelector(".scroll-progress");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -113,10 +111,11 @@
   });
 
   if (window.IntersectionObserver) {
+    const loops = ".card-art, .section-icon, #news ~ ul > li";
     const entrances = new IntersectionObserver(entries => {
       let index = 0;
       for (const entry of entries) {
-        if (entry.target.matches(".card-art, .section-icon")) {
+        if (entry.target.matches(loops)) {
           entry.target.classList.toggle("is-paused", !entry.isIntersecting);
           continue;
         }
@@ -125,32 +124,21 @@
         if (!reducedMotion.matches) arrive(entry.target, index++);
       }
     }, { rootMargin: "0px 0px 32px" });
-    main.querySelectorAll(".card-art, .section-icon, .experience-list > li, .paper-box:not(.pub-hidden)")
+    main.querySelectorAll(loops + ", .experience-list > li, .paper-box:not(.pub-hidden)")
       .forEach(element => entrances.observe(element));
   }
 
-  function closeMore() {
-    if (!more.open) return;
-    if (more.contains(document.activeElement)) summary.focus({ preventScroll: true });
-    more.open = false;
-  }
-
-  document.addEventListener("click", event => {
-    if (!more.contains(event.target)) closeMore();
-  });
   // When the pointer rests over one icon, Tab should still reveal the next.
   function showRailTip(current) {
     rail.querySelectorAll("a.section-nav__item:is(:hover, :focus-visible)")
       .forEach(link => link.classList.toggle("is-dismissed", link !== current));
   }
   document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    closeMore();
-    showRailTip(null);
+    if (event.key === "Escape") showRailTip(null);
   });
-  rail.querySelectorAll("a.section-nav__item").forEach(link => {
+  links.forEach(link => {
     link.addEventListener("pointerenter", event => {
-      showRailTip(event.pointerType === "touch" ? null : link);
+      showRailTip(event.pointerType === "mouse" ? link : null);
     });
     link.addEventListener("focus", () => {
       if (link.matches(":focus-visible")) showRailTip(link);
@@ -161,13 +149,9 @@
     rail.style.setProperty("--rail-offset", -rail.scrollTop + "px");
   }
   rail.addEventListener("scroll", syncRailOffset, { passive: true });
-  more.addEventListener("focusout", event => {
-    if (event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
-  });
-  more.addEventListener("toggle", () => placeIndicator(true));
 
   // Two short final sections can share the same maximum scroll position.
-  let endTarget, atEnd, activeId, frame;
+  let endTarget, atEnd, activeId, frame, bottomBarHeight;
   const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
 
   rail.addEventListener("click", event => {
@@ -177,7 +161,6 @@
     const card = heading?.closest(".section-card");
     if (!card) return;
     event.preventDefault();
-    closeMore();
     const inset = parseFloat(getComputedStyle(main).paddingTop);
     // Layout offsets stay fixed while the entrance transforms are running.
     const top = card === cards[0] ? 0 : card.offsetTop - inset;
@@ -191,13 +174,8 @@
   });
 
   function placeIndicator(animate) {
-    const link = rail.querySelector(".section-nav__item[aria-current]");
-    if (!link) return;
-    // The More menu temporarily borrows the indicator without changing aria-current.
-    const item = more.open || !link.offsetWidth ? summary : link;
-    rail.querySelector(".is-current")?.classList.remove("is-current");
-    item.classList.add("is-current");
-    const icon = item.querySelector(".md-symbol");
+    const icon = rail.querySelector("[aria-current] .md-symbol");
+    if (!icon) return;
     indicator.classList.toggle("is-moving", animate && !indicator.hidden);
     indicator.style.transform = "translate(" + icon.offsetLeft + "px, " + icon.offsetTop + "px)";
     indicator.hidden = false;
@@ -206,7 +184,7 @@
   // Measure the untransformed layout before writing styles. A long card
   // stays opaque until its trailing edge approaches the viewport boundary.
   function updateCardMotion(top) {
-    const height = window.innerHeight - (more.offsetWidth ? rail.offsetHeight : 0);
+    const height = window.innerHeight - bottomBarHeight;
     const bottom = top + height;
     const edges = panels.map(panel => {
       const start = panel.offsetTop;
@@ -262,6 +240,7 @@
 
   function syncLayout() {
     rail.style.setProperty("--rail-height", profile.offsetHeight + "px");
+    bottomBarHeight = getComputedStyle(rail).position === "fixed" ? rail.offsetHeight : 0;
     syncRailOffset();
     placeIndicator(false);
     scheduleUpdate();
@@ -269,10 +248,7 @@
 
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   reducedMotion.addEventListener("change", scheduleUpdate);
-  window.addEventListener("resize", () => {
-    if (more.open && !more.offsetWidth) closeMore();
-    syncLayout();
-  });
+  window.addEventListener("resize", syncLayout);
   if (window.ResizeObserver) {
     new ResizeObserver(syncLayout).observe(profile);
     new ResizeObserver(scheduleUpdate).observe(main);

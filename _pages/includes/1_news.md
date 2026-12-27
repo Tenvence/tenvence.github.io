@@ -4,12 +4,12 @@
 - `2026.09.29` 🔥 Two papers are accepted by **NeurIPS 2026**.
 - `2026.09.20` 🔥 One paper is accepted by **TNNLS**.
 - `2026.07.10` 🔥 Two papers are accepted by **MM 2026**.
-- `2026.05.01` 🔥🔥🔥 Four papers are accepted to **ICML 2026**, including our paper "*ScaleErasure: Inference-Time Minimal Intervention for Precise Concept Erasure in Next-Scale Autoregressive Image Generation*". 👏👏👏 Congratulations to Haiyu Wu!
+- `2026.05.01` 🔥🔥🔥 Four papers are accepted to **ICML 2026**, including our paper "*ScaleErasure: Inference-Time Minimal Intervention for Precise Concept Erasure in Next-Scale Autoregressive Image Generation*". 👏👏👏 Congratulations to ***Haiyu Wu***!
 - `2026.04.07` 🔥 Two papers are accepted by **ACL 2026**.
 - `2026.03.04` 🔥 One paper is accepted by **TVCG**.
 - `2026.02.21` 🔥 Two papers are accepted by **CVPR 2026**.
 - `2025.11.08` 🔥 Two papers are accepted by **AAAI 2026**.
-- `2025.09.18` 🔥🔥🔥 Two papers are accepted at **NeurIPS 2025**, including our paper "*Advanced Sign Language Video Generation with Compressed and Quantized Multi-Condition Tokenization*". 👏👏👏 Congratulations to Zexuan Deng!
+- `2025.09.18` 🔥🔥🔥 Two papers are accepted at **NeurIPS 2025**, including our paper "*Advanced Sign Language Video Generation with Compressed and Quantized Multi-Condition Tokenization*". 👏👏👏 Congratulations to ***Zexuan Deng***!
 - `2025.05.16` 🔥 One paper is accepted by **ACL 2025**.
 -  `2025.05.01` 🔥 One paper is accepted by **ICML 2025**.
 - `2025.03.01` 🔥 One paper is accepted by **TOMM**.

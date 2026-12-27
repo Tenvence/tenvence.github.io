@@ -1,4 +1,4 @@
-# About me {#about-me}
+# About Me {#about-me}
 
 I am currently a **post-doctoral researcher** at Software Institute, **Nanjing University** ([official profile](https://software.nju.edu.cn//wang.c/index.html)).
 In December 2025, I received my Ph.D. degree from School of Computer Science, Nanjing University under the supervision of Professor [Qing Gu (顾庆)](https://isetnju.github.io/guq/index.html) and Assistant Professor [Zhiwei Jiang (蒋智威)](https://zhiweinju.github.io).

@@ -16,7 +16,7 @@
 @keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
 @keyframes pulse { from { scale: 0.9; } to { scale: 1; } }
 
-/* Small gestures for the seven section headings. */
+/* Small gestures for the section headings. */
 @keyframes news-tilt {
   24% { transform: translateY(-1px) rotate(-7deg); }
   48% { transform: rotate(4deg); }
@@ -48,8 +48,25 @@
   72% { transform: none; }
 }
 
-@keyframes open-menu {
-  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+@keyframes flicker {
+  0%, 100% { transform: skewX(4deg) scale(0.96, 1.04); }
+  32% { transform: skewX(-6deg) scale(1.06, 0.88); }
+  58% { transform: skewX(2deg) scale(0.94, 1.08); }
+  80% { transform: skewX(-3deg) scale(1, 0.96); }
+}
+@keyframes ember-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: translate(2px, -5px); }
+}
+@keyframes clap {
+  0%, 15%, 30%, 48%, 100% { transform: rotate(var(--open)); }
+  8%, 23%, 38% { transform: translateY(-1px) rotate(1deg); }
+}
+@keyframes clap-rays {
+  0%, 7%, 22%, 37%, 100% { opacity: 0; transform: scale(0.6); }
+  9%, 24%, 39% { opacity: 1; transform: scale(1); }
+  15%, 30%, 45% { opacity: 0; transform: scale(1.25); }
 }
 
 @keyframes ink-spread {
@@ -84,15 +101,12 @@
   .is-arriving {
     animation: arrive 440ms var(--ease-out) var(--delay, 0ms) backwards;
   }
-  .profile__links li, .section-nav__menu a {
+  .profile__links li {
     --rise: 8px;
     animation: arrive 320ms var(--ease-out) backwards;
   }
   @for $i from 1 through 7 {
     .profile__links li:nth-child(#{$i}) { animation-delay: 70ms + 40ms * $i; }
-  }
-  @for $i from 1 through 4 {
-    .section-nav__menu a:nth-child(#{$i}) { animation-delay: 30ms * $i; }
   }
 
   .card-art {
@@ -125,22 +139,61 @@
   [aria-labelledby="honors-and-awards"] { --icon-motion: trophy-lift 5s; }
   [aria-labelledby="selected-publications"] { --icon-motion: star-twinkle 4.4s; }
   [aria-labelledby="all-publications"] { --icon-motion: book-turn 5.2s; }
-  [aria-labelledby="students"] { --icon-motion: group-rise 3.8s; }
+  [aria-labelledby="about-me"], [aria-labelledby="students"] { --icon-motion: group-rise 3.8s; }
   [aria-labelledby="academic-services"] { --icon-motion: handshake 4.6s; }
   .section-icon {
     animation: unfurl 420ms var(--spring) backwards,
                var(--icon-motion) ease-in-out 420ms infinite;
   }
-  .section-icon.is-paused, .card-art.is-paused svg * { animation-play-state: paused; }
+
+  /* The native glyph sets the width and baseline, even while the artwork moves. */
+  #news ~ ul li:nth-child(even) { --beat: -0.65s; }
+  .news-emoji {
+    position: relative;
+    display: inline-block;
+    > span { opacity: 0; }
+    svg {
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1.15em;
+      height: 1.15em;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      pointer-events: none;
+    }
+    use {
+      animation: flicker 1.25s ease-in-out infinite;
+      animation-delay: calc(var(--beat, 0s) + var(--offset, 0s));
+      transform-origin: 50% 93%;
+    }
+  }
+  .reaction-group .news-emoji:nth-child(2) { --offset: var(--step); }
+  .reaction-group .news-emoji:nth-child(3) { --offset: calc(2 * var(--step)); }
+  .flame {
+    --step: -0.42s;
+    use:nth-child(2) { animation-duration: 0.84s; animation-direction: reverse; }
+    use:last-child { animation-name: ember-rise; }
+  }
+  .applause {
+    --step: -0.07s;
+    svg { width: 1em; height: 1em; }
+    use {
+      --open: -10deg;
+      transform-origin: 75% 78%;
+      animation-name: clap;
+      animation-duration: 2.8s;
+    }
+    use:first-child { --open: 14deg; }
+    use:last-child { animation-name: clap-rays; transform-origin: 62% 40%; }
+  }
+  .section-icon.is-paused, .card-art.is-paused svg *, .is-paused .news-emoji use {
+    animation-play-state: paused;
+  }
 
   .section-nav__indicator.is-moving { transition: transform 320ms var(--ease-out); }
-  @media (min-width: 48em) {
-    .section-nav__label { transition: opacity 150ms var(--ease-out) 100ms; }
-  }
-  .section-nav__more[open] .section-nav__menu {
-    transform-origin: bottom right;
-    animation: open-menu 260ms var(--spring);
-  }
+  .section-nav__label { transition: opacity 150ms var(--ease-out) 100ms; }
   .is-rippling::before { animation: ink-spread 430ms var(--ease-out); }
   .pubs-more button {
     transition: transform 180ms var(--ease-out);

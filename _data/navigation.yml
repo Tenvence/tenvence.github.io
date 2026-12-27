@@ -1,23 +1,18 @@
-# The desktop rail follows the reading order. Compact screens show the four
-# primary destinations and put the remaining links in the More menu.
+# The side rail and bottom bar both follow the reading order.
 main:
   - id: about-me
-    title: About me
+    title: About Me
     icon: person
     file: 0_introduction.md
-    primary: true
   - id: news
     title: News
     icon: newspaper
     file: 1_news.md
     preview: 5
-    primary: true
   - id: research-experience
     title: Research Experience
-    compact: Research
     icon: work
     file: 2_experience.md
-    primary: true
   - id: honors-and-awards
     title: Honors, Awards, and Funding
     icon: emoji_events
@@ -30,11 +25,9 @@ main:
     preview: 5
   - id: all-publications
     title: All Publications
-    compact: All Pubs.
     icon: menu_book
     file: 5_all_publications.md
     preview: 10
-    primary: true
   - id: students
     title: Students
     icon: groups

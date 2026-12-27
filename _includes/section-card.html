@@ -5,10 +5,13 @@
     <span class="card-art profile-shapes" aria-hidden="true">
       {% include profile-shapes.svg %}
     </span>
-  {% else %}
-    <span class="md-symbol section-icon" aria-hidden="true">{{ include.item.icon }}</span>
   {% endif %}
-  {{ section_body | markdownify }}
+  <span class="md-symbol section-icon" aria-hidden="true">{{ include.item.icon }}</span>
+  {% if include.item.id == 'news' %}
+    {% include news-reactions.html content=section_body %}
+  {% else %}
+    {{ section_body | markdownify }}
+  {% endif %}
   {% if include.item.preview %}
     <div class="pubs-more" data-preview="{{ include.item.preview }}" hidden>
       <button type="button">

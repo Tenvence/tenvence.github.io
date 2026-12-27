@@ -1,0 +1,25 @@
+<svg class="news-art" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="fire-color" x2="0" y2="1">
+      <stop stop-color="#ffac16"/>
+      <stop offset=".55" stop-color="#ff5714"/>
+      <stop offset="1" stop-color="#ed3821"/>
+    </linearGradient>
+    <path id="fire" fill="url(#fire-color)" d="M16 30C8 30 3 25 4 18Q4 14 8 10Q7 14 10 15C15 10 11 5 15 1C16 6 24 7 22 16Q26 14 25 10C33 20 27 30 16 30Z"/>
+    <g id="fire-core">
+      <path fill="#ffca25" d="M16 30C8 30 6 23 10 18Q10 21 12 21C16 18 14 15 17 11C17 16 24 18 23 24Q22 30 16 30Z"/>
+      <path fill="#fff58e" d="M16 30C11 30 11 25 14 23Q14 25 15 25Q17 23 17 20C23 26 19 30 16 30Z"/>
+    </g>
+    <path id="embers" fill="#ff8616" d="M7 9Q4 7 8 4Q9 8 7 9M23 7Q20 6 21 2Q25 5 23 7"/>
+    <path id="palm" stroke-width="1.25" stroke-linejoin="round" d="M22 30L19 27.5C14 27 12 26 9 23L3 17C1.3 15.3 3.8 13 5.5 14.5L10.4 19.4L2.6 11.5C.8 9.6 3.6 7 5.3 8.8L13 16.6L5 8C3.2 6 6.2 3.4 8 5.4L16 13.8L10.4 7.4C8.7 5.5 11.6 3 13.3 5L21.5 14.3L20.5 10.5C19.9 8 23.1 7.2 24 9.8L26.6 17Q27.5 19 27 21L29.5 23.5Z"/>
+    <path id="clap-rays" fill="none" stroke="#ed9007" stroke-width="2.4" stroke-linecap="round" d="M18 3L17 0M23 4L25 1M27 7L31 5.5"/>
+  </defs>
+</svg>
+{% comment %}Keep the original text intact for featuredNews, copying and reduced motion.{% endcomment %}
+{% capture fire %}<span class="news-emoji flame"><span>🔥</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#fire"/><use href="#fire-core"/><use href="#embers"/></svg></span>{% endcapture %}
+{% capture clap %}<span class="news-emoji applause"><span>👏</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#palm" x="3" y="-2" fill="#ffae21" stroke="#d47805"/><use href="#palm" fill="#ffda44" stroke="#e9930e"/><use href="#clap-rays"/></svg></span>{% endcapture %}
+{{ include.content | markdownify
+   | replace: '🔥🔥🔥', '<span class="reaction-group">🔥🔥🔥</span>'
+   | replace: '👏👏👏', '<span class="reaction-group">👏👏👏</span>'
+   | replace: '🔥', fire
+   | replace: '👏', clap }}
