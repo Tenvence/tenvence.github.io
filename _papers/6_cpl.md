@@ -1,6 +1,6 @@
 ---
 badge: AAAI 2023
-venue_logo: aaai.jpg
+venue_logo: aaai-2023.svg
 image: images/paper-images/cpl.png
 image_size: [1536, 518]
 order: 6
