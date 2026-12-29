@@ -193,17 +193,25 @@
   }
 
   .section-nav__indicator.is-moving { transition: transform 320ms var(--ease-out); }
-  .section-nav__label { transition: opacity 150ms var(--ease-out) 100ms; }
+  .section-nav__label { transition: color 200ms var(--ease-out); }
+  @media (max-width: 47.99em) {
+    .section-nav__label { transition: opacity 150ms var(--ease-out) 100ms; }
+  }
   .is-rippling::before { animation: ink-spread 430ms var(--ease-out); }
   .pubs-more button {
     transition: transform 180ms var(--ease-out);
     &:active { transform: scale(0.94); }
   }
 
-  .profile__links a i, .profile__links a::after, .experience-list img, .badge {
+  .profile__links a i, .profile__links a::after, .experience-list img {
     transition: transform 300ms var(--spring);
   }
-  .profile__photo, .paper-box-image img {
+  .paper-link, .paper-link-icon {
+    transition: background-color 180ms var(--ease-out),
+                text-decoration-color 180ms var(--ease-out),
+                color 180ms var(--ease-out);
+  }
+  .profile__photo, .paper-box-image {
     transition: transform 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
   }
   #news ~ ul code {
@@ -227,11 +235,10 @@
     }
     .experience-list li:hover img { transform: rotate(-5deg) scale(1.08); }
     .paper-box:hover, .paper-box:focus-within {
-      .paper-box-image img {
+      .paper-box-image {
         transform: translateY(-3px) scale(1.015);
         box-shadow: 0 5px 14px rgba(7, 62, 77, 0.14);
       }
-      .badge { transform: translateY(-2px); }
     }
   }
 }

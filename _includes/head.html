@@ -1,15 +1,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ site.title | escape }} - Homepage</title>
+{% assign page_title = page.title | default: site.author.name %}
+<title>{{ page_title | escape }}</title>
 {% assign canonical = page.url | absolute_url %}
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:locale" content="en">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:title" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:url" content="{{ canonical }}">
 {% assign description = page.excerpt | default: site.description | default: site.author.bio | strip_html | escape %}
 <meta name="description" content="{{ description }}">
 <meta property="og:description" content="{{ description }}">
+{% if site.author.avatar %}<meta property="og:image" content="{{ site.author.avatar | absolute_url }}">{% endif %}
+<meta name="twitter:card" content="summary">
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
 {% if site.baidu_site_verification %}<meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}">{% endif %}
@@ -18,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
 <link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#eff5f7">
 
 <link rel="preload" href="{{ '/assets/fonts/roboto-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/material-symbols-rounded.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

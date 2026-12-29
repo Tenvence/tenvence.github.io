@@ -5,7 +5,12 @@
       {% if dimensions %}width="{{ dimensions[0] }}" height="{{ dimensions[1] }}"{% endif %}>
   </div>
   <div class="paper-box-text">
-    <span class="badge">{{ include.paper.badge }}</span>
+    <div class="paper-box-heading">
+      {{ include.paper.badge | escape }}
+      {% if include.paper.venue_logo %}
+        <img class="paper-venue-logo" src="{{ include.paper.venue_logo | prepend: '/images/venues/' | relative_url }}" alt="" loading="lazy">
+      {% endif %}
+    </div>
     {{ include.paper.content | replace: "✉", "<sup>✉</sup>" }}
   </div>
 </div>

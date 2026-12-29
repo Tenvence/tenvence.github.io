@@ -1,6 +1,6 @@
-# Students {#students}
+## Students {#students}
 
-- **Ph.D Students**
+- **Ph.D. Students**
   - ***Huiyi Wang* (王慧怡)** (2025 -- Present, with Qing Gu)
 - **Master Students**
   - ***Haiyu Wu* (吴海宇)** (2025 -- Present, with Qing Gu): **ICML'26**

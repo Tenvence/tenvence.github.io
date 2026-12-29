@@ -2,37 +2,45 @@
 main:
   - id: about-me
     title: About Me
+    label: About
     icon: person
     file: 0_introduction.md
   - id: news
     title: News
+    label: News
     icon: newspaper
     file: 1_news.md
     preview: 5
   - id: research-experience
     title: Research Experience
+    label: Exp.
     icon: work
     file: 2_experience.md
   - id: honors-and-awards
     title: Honors, Awards, and Funding
+    label: Awards
     icon: emoji_events
     file: 3_honors_and_awards.md
     preview: 5
   - id: selected-publications
     title: Selected Publications
+    label: Sel. Pub.
     icon: star
     file: 4_selected_publications.md
     preview: 5
   - id: all-publications
     title: All Publications
+    label: All Pub.
     icon: menu_book
     file: 5_all_publications.md
     preview: 10
   - id: students
     title: Students
+    label: Students
     icon: groups
     file: 6_students.md
   - id: academic-services
     title: Academic Services
+    label: Services
     icon: handshake
     file: 7_academic_services.md

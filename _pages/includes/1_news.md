@@ -1,4 +1,4 @@
-# News {#news}
+## News {#news}
 
 - `2026.12.01` 🔥 Two papers are accepted by **AAAI 2027**.
 - `2026.09.29` 🔥 Two papers are accepted by **NeurIPS 2026**.
@@ -16,7 +16,7 @@
 - `2025.01.23` 🔥🔥🔥 Our paper "*Ensembling Diffusion Models via Adaptive Feature Aggregation*" is accepted by **ICLR 2025**.
 -  `2024.12.10` 🔥 Two papers are accepted by **AAAI 2025**.
 - `2024.09.26` 🔥 One paper is accepted by **NeurIPS 2024**.
-- `2024.06.04` 🔥🔥🔥 We release the technique report, code, and model for **V-Express**.
+- `2024.06.04` 🔥🔥🔥 We release the technical report, code, and model for **V-Express**.
 - `2024.01.16` 🔥 One paper is accepted by **ICLR 2024**.
 - `2023.07.26` 🔥 One paper is accepted by **MM 2023**.
 - `2023.05.04` 🔥🔥🔥 Our paper "*Aggregating Multiple Heuristic Signals as Supervision for Unsupervised Automated Essay Scoring*" is accepted by **ACL 2023**.

@@ -3,7 +3,7 @@
   {% for item in site.data.navigation.main %}
     <a class="section-nav__item" href="#{{ item.id }}" target="_self" aria-label="{{ item.title }}">
       <span class="md-symbol" aria-hidden="true">{{ item.icon }}</span>
-      <span class="section-nav__label" aria-hidden="true">{{ item.title }}</span>
+      <span class="section-nav__label" aria-hidden="true">{{ item.label | default: item.title }}</span>
     </a>
   {% endfor %}
 </nav>

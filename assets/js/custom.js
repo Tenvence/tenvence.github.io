@@ -52,7 +52,7 @@
 
   main.querySelectorAll("[data-preview]").forEach(footer => {
     const card = footer.parentElement;
-    const heading = card.querySelector("h1");
+    const heading = card.querySelector("h2");
     const items = [...card.querySelectorAll(":scope > ul > li, :scope > .paper-box")];
     const eligible = heading.id === "news" ? featuredNews(items) : items;
     const preview = new Set(eligible.slice(0, Number(footer.dataset.preview)));
@@ -69,7 +69,7 @@
       if ([...list.children].some(item => preview.has(item))) return;
       extra.push(list);
       const year = list.previousElementSibling;
-      if (year.matches("h2")) extra.push(year);
+      if (year.matches("h3")) extra.push(year);
     });
 
     function setCollapsed(collapsed) {

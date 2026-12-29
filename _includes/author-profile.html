@@ -10,7 +10,7 @@
     </span>
     <img class="profile__photo" src="{{ author.avatar | relative_url }}" width="400" height="400" alt="{{ author.name | escape }}" itemprop="image">
     <div class="profile__identity">
-      <h2 itemprop="name">{{ author.name }}</h2>
+      <h1 itemprop="name">{{ author.name }}</h1>
       {% if author.bio %}<p>{{ author.bio }}</p>{% endif %}
       {% if author.location %}
         <p class="profile__location"><span class="md-symbol" aria-hidden="true">location_on</span>{{ author.location }}</p>

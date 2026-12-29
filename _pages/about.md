@@ -1,5 +1,6 @@
 ---
 layout: default
+title: Cong Wang (王聪) - Nanjing University
 permalink: /
 redirect_from:
   - /about/

@@ -1,4 +1,4 @@
-# Honors, Awards, and Funding {#honors-and-awards}
+## Honors, Awards, and Funding {#honors-and-awards}
 
 - **General Funding Program for Postdoc (80th Batch)**; China Postdoctoral Science Foundation; 2026.
 - **Youth Program of the Natural Science Foundation of Jiangsu Province**; Jiangsu Prov. Dept. of Science & Technology; 2026.
