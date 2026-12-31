@@ -10,7 +10,7 @@
   - **MM** (26, 25, 24, 23),
   - **ECCV** (26),
   - **ICML** (26, 25),
-  - **ACL ARR** (Jan. 26, Oct. 25, Jul. 25, May 25, Feb. 25),
+  - {:.review-history} **ACL ARR** (Jan. 26, Oct. 25, Jul. 25, May 25, Feb. 25),
   - **ICLR** (26, 25),
   - **NeurIPS** (25),
   - **ICCV** (25),

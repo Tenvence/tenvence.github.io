@@ -580,15 +580,19 @@ sup {
     font-style: italic;
     font-weight: 400;
   }
-  /* Extend the peach highlight without changing the spacing around names. */
+  /* Extend the highlight without changing the surrounding spacing. */
   strong em {
     margin-inline: -0.08em;
     padding-inline: 0.08em;
     border-radius: 3px;
-    background: linear-gradient(transparent 56%, #ffe1d1 56%);
+    background: linear-gradient(transparent 56%, var(--highlight-color, #ffe1d1) 56%);
     color: #91472d;
     font-style: normal;
     font-weight: inherit;
+  }
+  .news-spotlight em {
+    --highlight-color: #ffedbc;
+    color: #804400;
   }
 
   li {
@@ -655,7 +659,7 @@ sup {
   color: var(--primary);
 }
 
-/* Wrap between venues. Long review histories can still wrap within a venue. */
+/* Keep short entries together and let long review histories wrap between dates. */
 #academic-services ~ ul ul {
   display: inline;
   margin: 0;
@@ -670,6 +674,8 @@ sup {
     margin: 0 0.25rem 0 0;
     vertical-align: baseline;
   }
+
+  li.review-history { display: inline; }
 
   strong {
     font: var(--md-sys-typescale-title-medium);
@@ -785,10 +791,7 @@ sup {
   }
 
   .spotlight-badge, .repo-badge {
-    display: inline-flex;
-    vertical-align: middle;
     max-width: 100%;
-    align-items: center;
     overflow: hidden;
     border-radius: var(--md-sys-shape-corner-small);
     font: var(--md-sys-typescale-label-medium);
@@ -805,19 +808,27 @@ sup {
   }
   .spotlight-badge {
     align-self: flex-start;
-    padding-right: 10px;
-    gap: 8px;
+    padding-inline: 10px;
     border: 1px solid #f2c9b4;
     background: #fff3ec;
     color: #7d351c;
+    font-weight: 700;
+    line-height: 1.5rem;
     text-wrap: balance;
     strong {
+      margin-inline: -10px 5px;
+      padding-block: 0;
       background: #c84e2b;
       color: #fff;
       font-size: 0.6875rem;
-      font-weight: 700;
+      font-weight: inherit;
       letter-spacing: 0.06em;
     }
+  }
+  .repo-badge {
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
   }
   .repo-badges {
     display: grid;

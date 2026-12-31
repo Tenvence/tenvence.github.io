@@ -9,7 +9,7 @@
 - `2026.03.04` 🔥 One paper is accepted by **TVCG**.
 - `2026.02.21` 🔥 Two papers are accepted by **CVPR 2026**.
 - `2025.11.08` 🔥 Two papers are accepted by **AAAI 2026**.
-- `2025.09.18` 🔥🔥🔥 Two papers are accepted at **NeurIPS 2025**, including our **SPOTLIGHT** paper "*Advanced Sign Language Video Generation with Compressed and Quantized Multi-Condition Tokenization*". 👏👏👏 Congratulations to ***Zexuan Deng***!
+- `2025.09.18` 🔥🔥🔥 Two papers are accepted at **NeurIPS 2025**, including our ***Spotlight***{: .news-spotlight} paper "*Advanced Sign Language Video Generation with Compressed and Quantized Multi-Condition Tokenization*". 👏👏👏 Congratulations to ***Zexuan Deng***!
 - `2025.05.16` 🔥 One paper is accepted by **ACL 2025**.
 -  `2025.05.01` 🔥 One paper is accepted by **ICML 2025**.
 - `2025.03.01` 🔥 One paper is accepted by **TOMM**.
