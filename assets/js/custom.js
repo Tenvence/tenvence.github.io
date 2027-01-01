@@ -42,20 +42,17 @@
   main.addEventListener("animationend", finishMotion);
   main.addEventListener("animationcancel", finishMotion);
 
-  // Only triple-flame news is featured, newest first. Expansion keeps source order.
+  // Keep every triple-flame entry in the original list order.
   function featuredNews(items) {
-    const date = item => item.textContent.trim().slice(0, 10).replace(/\./g, "-");
-    return items
-      .filter(item => /^\s*\d{4}[.-]\d{2}[.-]\d{2}\s*[:—–-]?\s*🔥🔥🔥(?!🔥)/.test(item.textContent))
-      .sort((a, b) => date(b).localeCompare(date(a)));
+    return items.filter(item => /^\s*\d{4}[.-]\d{2}[.-]\d{2}\s*[:—–-]?\s*🔥🔥🔥(?!🔥)/.test(item.textContent));
   }
 
   main.querySelectorAll("[data-preview]").forEach(footer => {
     const card = footer.parentElement;
     const heading = card.querySelector("h2");
     const items = [...card.querySelectorAll(":scope > ul > li, :scope > .paper-box")];
-    const eligible = heading.id === "news" ? featuredNews(items) : items;
-    const preview = new Set(eligible.slice(0, Number(footer.dataset.preview)));
+    const mode = footer.dataset.preview;
+    const preview = new Set(mode === "featured" ? featuredNews(items) : items.slice(0, Number(mode)));
     const extra = items.filter(item => !preview.has(item));
     if (!extra.length) return;
 

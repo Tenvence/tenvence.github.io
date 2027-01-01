@@ -10,7 +10,7 @@ main:
     label: News
     icon: newspaper
     file: 1_news.md
-    preview: 5
+    preview: featured
   - id: research-experience
     title: Research Experience
     label: Exp.
