@@ -28,3 +28,4 @@ Qing Gu;
 {% include paper-links.html %}
 
 **TL;DR:** We propose ULRA for unsupervised automated essay scoring, which aggregates multiple heuristic quality signals to construct a robust training objective.
+{: .paper-tldr}

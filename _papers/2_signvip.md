@@ -32,6 +32,7 @@ Qing Gu;
 
 **TL;DR:**
 We propose SignViP for sign language video generation, which adopts discrete tokenization to integrate and represent multiple fine-grained conditions.
+{: .paper-tldr}
 
 **Spotlight** Top (77+688)/21575=3.55% Submissions
 {: .spotlight-badge}

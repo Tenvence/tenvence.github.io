@@ -28,3 +28,4 @@ Jun Zhang✉;
 {% include paper-links.html %}
 
 **TL;DR:** We propose AFA to ensemble multiple diffusion models based on different states like prompts, noises, timesteps, and spatial locations.
+{: .paper-tldr}

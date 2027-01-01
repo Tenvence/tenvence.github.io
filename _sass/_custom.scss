@@ -752,6 +752,17 @@ sup {
   .paper-authors sup::before { content: "\2060"; }
   .paper-venue strong { color: var(--primary); }
 
+  .paper-tldr > strong:first-child {
+    margin-inline-end: 2px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-size: 0.8125rem;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
   .paper-links { word-spacing: 0.75em; }
   .paper-link {
     display: inline-flex;

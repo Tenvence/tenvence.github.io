@@ -29,3 +29,4 @@ Qing Gu;
 
 **TL;DR:** 
 We propose ScaleErasure, an inference-time concept erasure method for next-scale autoregressive image generation, enabling precise and minimally invasive intervention across scale, token, and bit-channel dimensions.
+{: .paper-tldr}

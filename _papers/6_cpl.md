@@ -28,3 +28,4 @@ Qing Gu;
 {% include paper-links.html %}
 
 **TL;DR:** We propose CPL for ordinal classification, which learns proxies for ordinal classes and adjusts their layout to capture ordinal relationships.
+{: .paper-tldr}
